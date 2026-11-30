@@ -1,29 +1,23 @@
-/* Highlight Shuffle — Jared Alexander basketball highlights.
+/* Basketball eras deck — Old Man Era.
  * How it works:
- *  - highlights.json lists individual clip files in `clips[]`.
+ *  - highlights.json lists individual clip files in `clips[]`. Each clip's
+ *    `file` is its path from the site root (personal/basketball/highlights/).
  *  - The player shuffles that list into a deck (Fisher-Yates), plays one
- *    clip file at a time in a single <video> element, and advances to the
- *    next card when a clip ends. No clips are ever stitched together into
- *    one file — the browser just swaps the video src per highlight.
- *  - A clip is never repeated until the whole deck has played; then the
- *    deck is reshuffled.
+ *    clip file at a time, and never repeats a clip until the whole deck has
+ *    played; then it reshuffles. Clips are never stitched together.
+ *  - Double-buffered: two <video> elements. The next clip preloads in the
+ *    hidden one and swaps in instantly, so there is no black gap between
+ *    clips. Videos have no audio tracks; the elements are muted regardless.
  *  - To omit a highlight later: remove its entry from highlights.json.
  *    (Deleting the .mp4 file too is optional.)
  */
 (function () {
-  var player = document.getElementById('highlight-player');
-  var meta = document.getElementById('highlight-meta');
-  var count = document.getElementById('highlight-count');
-  var status = document.getElementById('highlight-status');
-  var list = document.getElementById('highlight-list');
-  var shuffleBtn = document.getElementById('highlight-shuffle-btn');
-  var nextBtn = document.getElementById('highlight-next-btn');
-  if (!player) return;
+  var A = document.getElementById('deck-a');
+  var B = document.getElementById('deck-b');
+  if (!A || !B) return;
 
-  var clips = [];
-  var deck = [];   // shuffled indices into clips
-  var position = 0; // position in deck
-  var started = false;
+  var front = A, back = B;
+  var clips = [], deck = [], pos = 0;
 
   function shuffle(arr) {
     for (var i = arr.length - 1; i > 0; i--) {
@@ -35,101 +29,68 @@
 
   function newDeck() {
     deck = shuffle(clips.map(function (_, i) { return i; }));
-    position = 0;
+    pos = 0;
   }
 
-  function showClip() {
-    if (!clips.length) return;
-    if (position >= deck.length) newDeck();
-    var clip = clips[deck[position]];
-    player.src = clip.file;
-    player.poster = clip.poster || '';
-    player.load();
-    var label = clip.title || ('Highlight ' + (deck[position] + 1));
-    var bits = [label];
-    if (clip.date) bits.push(clip.date);
-    if (clip.source_caption) bits.push(clip.source_caption);
-    meta.textContent = bits.join(' — ');
-    count.textContent = 'Highlight ' + (position + 1) + ' of ' + deck.length + ' in this shuffle';
-    status.textContent = '';
-    player.play().catch(function () {
-      status.textContent = 'Tap play to start this highlight.';
+  function clipAt(i) { return clips[deck[i]]; }
+
+  function loadInto(video, clip) {
+    video.src = clip.file;
+    video.load();
+  }
+
+  function playFront() {
+    var p = front.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function swapIn() {
+    back.classList.add('on');
+    front.classList.remove('on');
+    var old = front; front = back; back = old;
+    playFront();
+    var following = pos + 1 < deck.length ? clipAt(pos + 1) : null;
+    if (following) loadInto(back, following);
+  }
+
+  function advance() {
+    pos += 1;
+    var reshuffled = false;
+    if (pos >= deck.length) { newDeck(); reshuffled = true; }
+    if (reshuffled) loadInto(back, clipAt(pos));
+    if (back.readyState >= 2) { swapIn(); return; }
+    back.addEventListener('canplay', function onReady() {
+      back.removeEventListener('canplay', onReady);
+      swapIn();
     });
   }
 
-  function next() {
-    if (!clips.length) return;
-    position += 1;
-    if (position >= deck.length) {
-      newDeck();
-      status.textContent = 'Deck finished — reshuffled for another round.';
-    }
-    showClip();
-  }
+  front.addEventListener('ended', advance);
+  back.addEventListener('ended', advance);
 
-  player.addEventListener('ended', next);
-  if (shuffleBtn) shuffleBtn.addEventListener('click', function () {
-    if (!clips.length) return;
-    newDeck();
-    started = true;
-    showClip();
-  });
-  if (nextBtn) nextBtn.addEventListener('click', function () {
-    if (!started) { newDeck(); started = true; showClip(); return; }
-    next();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.code === 'Space' && document.activeElement === document.body) {
-      e.preventDefault();
-      if (nextBtn) nextBtn.click();
-    }
+  // A tap anywhere guarantees playback starts if autoplay was held up.
+  document.addEventListener('pointerdown', function once() {
+    if (front.paused) playFront();
+    document.removeEventListener('pointerdown', once);
   });
 
   fetch('personal/basketball/highlights.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       clips = data.clips || [];
-      if (list) {
-        list.innerHTML = '';
-        clips.forEach(function (clip, i) {
-          var li = document.createElement('li');
-          li.textContent = (clip.title || ('Highlight ' + (i + 1))) + (clip.date ? ' — ' + clip.date : '');
-          li.style.cursor = 'pointer';
-          li.addEventListener('click', function () {
-            // Jump to this card: rebuild deck with it first, keep the rest shuffled.
-            var rest = clips.map(function (_, k) { return k; }).filter(function (k) { return k !== i; });
-            deck = [i].concat(shuffle(rest));
-            position = 0;
-            started = true;
-            showClip();
-          });
-          list.appendChild(li);
-        });
-        if (!clips.length) {
-          var li = document.createElement('li');
-          var n = (data.sources || []).length;
-          li.textContent = 'Highlights are being cut from ' + n + ' source reels — check back soon.';
-          list.appendChild(li);
-        }
-      }
-      if (!clips.length) {
-        meta.textContent = 'Highlights coming soon.';
-        count.textContent = '';
-        status.textContent = 'I found ' + (data.sources || []).length +
-          ' basketball reels on Instagram. Each one holds several highlights, so I\'m cutting them into individual clips first — then this player will shuffle them.';
-        if (shuffleBtn) shuffleBtn.disabled = true;
-        if (nextBtn) nextBtn.disabled = true;
-        return;
-      }
+      if (!clips.length) return;
       newDeck();
-      // Load the first card (paused) so there's a poster/frame ready; play starts on Shuffle.
-      var first = clips[deck[0]];
-      player.src = first.file;
-      player.poster = first.poster || '';
-      meta.textContent = 'Ready — ' + clips.length + ' highlights in the deck.';
-      count.textContent = 'Press Shuffle & play for a random highlight.';
+      loadInto(front, clipAt(0));
+      front.classList.add('on');
+      if (front.readyState >= 2) {
+        playFront();
+      } else {
+        front.addEventListener('canplay', function onCan() {
+          front.removeEventListener('canplay', onCan);
+          playFront();
+        });
+      }
+      if (deck.length > 1) loadInto(back, clipAt(1));
     })
-    .catch(function () {
-      status.textContent = 'Could not load the highlight list. Please try reloading the page.';
-    });
+    .catch(function () {});
 })();
