@@ -190,7 +190,8 @@ body { overflow: hidden; }
 #track .deck-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(32px) brightness(.6) saturate(1.3); transform: scale(1.12); opacity: 0; pointer-events: none; transition: opacity .3s; }
 #track .deck-bg.on { opacity: 1; }
 #track .era-label { position: absolute; left: 20px; bottom: 20px; color: #fff; font-family: Roboto, sans-serif; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; text-shadow: 0 1px 8px rgba(0,0,0,.6); z-index: 3; }
-#track .dot-rail { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 3; }
+#track .era-label .sub { display: block; font-size: 11px; letter-spacing: .14em; margin-top: 5px; opacity: .75; }
+#track .dot-rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 3; }
 #track .dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.45); cursor: pointer; }
 #track .dot.active { background: #fff; }
 /* Basketball page: solid white header. */
@@ -201,7 +202,7 @@ body { overflow: hidden; }
 @media (max-width: 860px) { #track .era-label { left: 16px; bottom: 16px; } }
 </style>
 <div id="track" aria-label="Basketball highlights">
-  <section class="era" data-era="old-man" aria-label="Old Man Era">
+  <section class="era" id="era-old-man" data-era="old-man" aria-label="Old Man Era">
     <div class="stage">
       <video id="deck-a-bg" class="deck-bg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <video id="deck-b-bg" class="deck-bg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -209,10 +210,50 @@ body { overflow: hidden; }
       <video id="deck-b" class="deck-video" muted playsinline preload="auto"></video>
     </div>
     <div class="era-label">Old Man Era</div>
-    <nav class="dot-rail" aria-label="Eras">
-      <button class="dot active" type="button" aria-label="Old Man Era" aria-current="true"></button>
-    </nav>
   </section>
+  <section class="era" id="era-young-adulting" data-era="young-adulting" aria-label="Young Adulting">
+    <div class="stage">
+      <video class="deck-bg era-bg" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="personal/basketball/eras/era-flint-tropics.mp4"></video>
+      <video class="deck-video era-video" muted loop playsinline preload="metadata" src="personal/basketball/eras/era-flint-tropics.mp4"></video>
+    </div>
+    <div class="era-label">Young Adulting<span class="sub">Flint Tropics · Flexx Adult League 2010</span></div>
+  </section>
+  <section class="era" id="era-uva" data-era="uva" aria-label="UVA Club Basketball">
+    <div class="stage">
+      <video class="deck-bg era-bg" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="personal/basketball/eras/era-uva.mp4"></video>
+      <video class="deck-video era-video" muted loop playsinline preload="metadata" src="personal/basketball/eras/era-uva.mp4"></video>
+    </div>
+    <div class="era-label">UVA Club Basketball<span class="sub">Cavaliers · 2008–2009</span></div>
+  </section>
+  <section class="era" id="era-high-school" data-era="high-school" aria-label="High School Era">
+    <div class="stage">
+      <video class="deck-bg era-bg" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="personal/basketball/eras/era-high-school.mp4"></video>
+      <video class="deck-video era-video" muted loop playsinline preload="metadata" src="personal/basketball/eras/era-high-school.mp4"></video>
+    </div>
+    <div class="era-label">High School Era<span class="sub">Park View Patriots · 2001–2004</span></div>
+  </section>
+  <section class="era" id="era-middle-school" data-era="middle-school" aria-label="Middle School Travel Team">
+    <div class="stage">
+      <video class="deck-bg era-bg" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="personal/basketball/eras/era-middle-school.mp4"></video>
+      <video class="deck-video era-video" muted loop playsinline preload="metadata" src="personal/basketball/eras/era-middle-school.mp4"></video>
+    </div>
+    <div class="era-label">Middle School Travel Team<span class="sub">SMS Pioneers · 1999–2001</span></div>
+  </section>
+  <section class="era" id="era-little-league" data-era="little-league" aria-label="Little League">
+    <div class="stage">
+      <video class="deck-bg era-bg" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" src="personal/basketball/eras/era-youngest.mp4"></video>
+      <video class="deck-video era-video" muted loop playsinline preload="metadata" src="personal/basketball/eras/era-youngest.mp4"></video>
+    </div>
+    <div class="era-label">Little League<span class="sub">Sterling Bullets · Knicks</span></div>
+  </section>
+  <nav class="dot-rail" aria-label="Eras">
+    <button class="dot active" type="button" data-target="era-old-man" aria-label="Old Man Era" aria-current="true"></button>
+    <button class="dot" type="button" data-target="era-young-adulting" aria-label="Young Adulting"></button>
+    <button class="dot" type="button" data-target="era-uva" aria-label="UVA Club Basketball"></button>
+    <button class="dot" type="button" data-target="era-high-school" aria-label="High School Era"></button>
+    <button class="dot" type="button" data-target="era-middle-school" aria-label="Middle School Travel Team"></button>
+    <button class="dot" type="button" data-target="era-little-league" aria-label="Little League"></button>
+  </nav>
 </div>
 <script src="personal/basketball/highlights-player.js"></script>
   </div><!-- /.wrapper -->

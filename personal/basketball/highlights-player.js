@@ -112,3 +112,105 @@
     })
     .catch(function () {});
 })();
+
+/* Basketball eras nav + era videos.
+ * - Dots jump to their era section; the active dot follows the scroll.
+ * - Each era section plays its single era video on loop while visible
+ *   (foreground + blurred backdrop kept in sync) and pauses it when
+ *   scrolled away, so only one era ever plays at a time.
+ * - The Old Man deck pauses when its section scrolls out of view and
+ *   resumes when it comes back.
+ */
+(function () {
+  var track = document.getElementById('track');
+  if (!track) return;
+  var sections = Array.prototype.slice.call(track.querySelectorAll('.era'));
+  var dots = Array.prototype.slice.call(track.querySelectorAll('.dot'));
+  var byId = {};
+  sections.forEach(function (s) { byId[s.id] = s; });
+
+  function setActive(id) {
+    dots.forEach(function (d) {
+      var on = d.getAttribute('data-target') === id;
+      d.classList.toggle('active', on);
+      if (on) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  }
+
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      var s = byId[d.getAttribute('data-target')];
+      if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  function playPair(fg, bg) {
+    if (!fg) return;
+    if (bg) { try { bg.currentTime = fg.currentTime; } catch (e) {} }
+    fg.classList.add('on');
+    if (bg) bg.classList.add('on');
+    var p = fg.play();
+    if (p && p.catch) p.catch(function () {});
+    if (bg) {
+      var q = bg.play();
+      if (q && q.catch) q.catch(function () {});
+    }
+  }
+
+  function pausePair(fg, bg) {
+    if (fg) { fg.pause(); fg.classList.remove('on'); }
+    if (bg) { bg.pause(); bg.classList.remove('on'); }
+  }
+
+  var deckEls = ['deck-a', 'deck-b', 'deck-a-bg', 'deck-b-bg'].map(function (id) {
+    return document.getElementById(id);
+  });
+
+  function deckPause() {
+    deckEls.forEach(function (v) { if (v) v.pause(); });
+  }
+
+  function deckResume() {
+    var front = document.querySelector('.deck-video.on') || deckEls[0];
+    if (front) {
+      var p = front.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    var frontBg = document.querySelector('.deck-bg.on') || deckEls[2];
+    if (frontBg) {
+      var q = frontBg.play();
+      if (q && q.catch) q.catch(function () {});
+    }
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var sec = entry.target;
+      var fg = sec.querySelector('.era-video');
+      var bg = sec.querySelector('.era-bg');
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        setActive(sec.id);
+        if (fg) playPair(fg, bg);
+        if (sec.id === 'era-old-man') deckResume();
+      } else {
+        if (fg) pausePair(fg, bg);
+        if (sec.id === 'era-old-man') deckPause();
+      }
+    });
+  }, { root: track, threshold: [0.5] });
+  sections.forEach(function (s) { observer.observe(s); });
+
+  // A tap anywhere guarantees playback starts if autoplay was held up.
+  document.addEventListener('pointerdown', function () {
+    sections.forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      var tr = track.getBoundingClientRect();
+      if (r.top >= tr.top - 1 && r.top < tr.bottom) {
+        var fg = sec.querySelector('.era-video');
+        var bg = sec.querySelector('.era-bg');
+        if (fg && fg.paused) playPair(fg, bg);
+      }
+    });
+  });
+})();
