@@ -14,17 +14,6 @@
       "end_sec": 2.75
     },
     {
-      "id": "2019-06-12-dunk-2",
-      "file": "personal/basketball/highlights/2019-06-12-dunk-2.mp4",
-      "title": "Dunk",
-      "date": "2019-06-12",
-      "source_post_id": "18067006561073000",
-      "source_caption": "Legs were feeling good today - still got it! \ud83c\udfc0\ud83d\udeeb",
-      "duration_sec": 3.75,
-      "start_sec": 3.0,
-      "end_sec": 6.75
-    },
-    {
       "id": "2019-06-12-dunk-3",
       "file": "personal/basketball/highlights/2019-06-12-dunk-3.mp4",
       "title": "Dunk",
@@ -36,17 +25,6 @@
       "end_sec": 9.75
     },
     {
-      "id": "2019-06-12-dunk-4",
-      "file": "personal/basketball/highlights/2019-06-12-dunk-4.mp4",
-      "title": "Dunk",
-      "date": "2019-06-12",
-      "source_post_id": "18067006561073000",
-      "source_caption": "Legs were feeling good today - still got it! \ud83c\udfc0\ud83d\udeeb",
-      "duration_sec": 2.75,
-      "start_sec": 10.0,
-      "end_sec": 12.75
-    },
-    {
       "id": "2019-06-12-dunk-5",
       "file": "personal/basketball/highlights/2019-06-12-dunk-5.mp4",
       "title": "Dunk",
@@ -56,17 +34,6 @@
       "duration_sec": 2.75,
       "start_sec": 13.0,
       "end_sec": 15.75
-    },
-    {
-      "id": "2019-06-12-dunk-6",
-      "file": "personal/basketball/highlights/2019-06-12-dunk-6.mp4",
-      "title": "Dunk",
-      "date": "2019-06-12",
-      "source_post_id": "18067006561073000",
-      "source_caption": "Legs were feeling good today - still got it! \ud83c\udfc0\ud83d\udeeb",
-      "duration_sec": 4.75,
-      "start_sec": 16.0,
-      "end_sec": 20.75
     },
     {
       "id": "2019-06-12-dunk-7",
@@ -89,17 +56,6 @@
       "duration_sec": 3.83,
       "start_sec": 23.5,
       "end_sec": 27.33
-    },
-    {
-      "id": "2022-09-27-contested-jumper-paint",
-      "file": "personal/basketball/highlights/2022-09-27-contested-jumper-paint.mp4",
-      "title": "Contested jumper in the paint",
-      "date": "2022-09-27",
-      "source_post_id": "17845060019847706",
-      "source_caption": "Ball is (still) life \ud83c\udfc0",
-      "duration_sec": 5.0,
-      "start_sec": 23.5,
-      "end_sec": 28.5
     },
     {
       "id": "2023-01-15-catch-and-shoot",
@@ -196,9 +152,9 @@
       "date": "2023-02-19",
       "source_post_id": "17979232225969191",
       "source_caption": "Another Sunday W - next stop, playoffs! \ud83c\udfc0",
-      "duration_sec": 6.0,
+      "duration_sec": 3.5,
       "start_sec": 17.5,
-      "end_sec": 23.5
+      "end_sec": 21
     },
     {
       "id": "2023-03-12-drive-layup",
@@ -207,9 +163,9 @@
       "date": "2023-03-12",
       "source_post_id": "17986669921779532",
       "source_caption": "Back to back playoff wins, finishing an undefeated season to become FXA Champs! \ud83c\udfc6\ud83c\udfc0\n\nMoving up next season to a more competitive league \ud83d\udcaa",
-      "duration_sec": 4.0,
-      "start_sec": 0.0,
-      "end_sec": 4.0
+      "duration_sec": 3,
+      "start_sec": 0,
+      "end_sec": 3
     },
     {
       "id": "2023-03-12-contested-shot-rim",
@@ -218,9 +174,9 @@
       "date": "2023-03-12",
       "source_post_id": "17986669921779532",
       "source_caption": "Back to back playoff wins, finishing an undefeated season to become FXA Champs! \ud83c\udfc6\ud83c\udfc0\n\nMoving up next season to a more competitive league \ud83d\udcaa",
-      "duration_sec": 4.0,
+      "duration_sec": 3.0,
       "start_sec": 4.5,
-      "end_sec": 8.5
+      "end_sec": 7.5
     },
     {
       "id": "2023-03-12-contested-jumper",
@@ -229,20 +185,9 @@
       "date": "2023-03-12",
       "source_post_id": "17986669921779532",
       "source_caption": "Back to back playoff wins, finishing an undefeated season to become FXA Champs! \ud83c\udfc6\ud83c\udfc0\n\nMoving up next season to a more competitive league \ud83d\udcaa",
-      "duration_sec": 4.0,
-      "start_sec": 12.0,
-      "end_sec": 16.0
-    },
-    {
-      "id": "2023-03-12-drive-layup-2",
-      "file": "personal/basketball/highlights/2023-03-12-drive-layup-2.mp4",
-      "title": "Drive past a defender, layup",
-      "date": "2023-03-12",
-      "source_post_id": "17986669921779532",
-      "source_caption": "Back to back playoff wins, finishing an undefeated season to become FXA Champs! \ud83c\udfc6\ud83c\udfc0\n\nMoving up next season to a more competitive league \ud83d\udcaa",
-      "duration_sec": 5.5,
-      "start_sec": 21.0,
-      "end_sec": 26.5
+      "duration_sec": 3.0,
+      "start_sec": 12.5,
+      "end_sec": 15.5
     },
     {
       "id": "2023-03-26-drive-shot-rim",
@@ -251,9 +196,9 @@
       "date": "2023-03-26",
       "source_post_id": "17909095898727898",
       "source_caption": "Season opener \ud83c\udfc0\ud83c\udfaf",
-      "duration_sec": 4.0,
+      "duration_sec": 4.25,
       "start_sec": 15.5,
-      "end_sec": 19.5
+      "end_sec": 19.75
     },
     {
       "id": "2023-03-26-drive-pullup",
@@ -262,8 +207,8 @@
       "date": "2023-03-26",
       "source_post_id": "17909095898727898",
       "source_caption": "Season opener \ud83c\udfc0\ud83c\udfaf",
-      "duration_sec": 5.5,
-      "start_sec": 20.0,
+      "duration_sec": 4.5,
+      "start_sec": 21,
       "end_sec": 25.5
     },
     {
@@ -300,17 +245,6 @@
       "end_sec": 2.75
     },
     {
-      "id": "2023-09-30-shot-followup",
-      "file": "personal/basketball/highlights/2023-09-30-shot-followup.mp4",
-      "title": "Shot at the rim and follow-up jumper",
-      "date": "2023-09-30",
-      "source_post_id": "17936767544727804",
-      "source_caption": "3v3 tournament runner ups! \ud83c\udfc0\ud83d\udcaa",
-      "duration_sec": 4.5,
-      "start_sec": 3.0,
-      "end_sec": 7.5
-    },
-    {
       "id": "2023-09-30-long-jumper",
       "file": "personal/basketball/highlights/2023-09-30-long-jumper.mp4",
       "title": "Long jumper from the left wing",
@@ -328,9 +262,9 @@
       "date": "2023-09-30",
       "source_post_id": "17936767544727804",
       "source_caption": "3v3 tournament runner ups! \ud83c\udfc0\ud83d\udcaa",
-      "duration_sec": 4.0,
-      "start_sec": 15.0,
-      "end_sec": 19.0
+      "duration_sec": 3,
+      "start_sec": 15,
+      "end_sec": 18
     },
     {
       "id": "2023-09-30-contested-jumper",
@@ -372,9 +306,9 @@
       "date": "2023-09-30",
       "source_post_id": "17936767544727804",
       "source_caption": "3v3 tournament runner ups! \ud83c\udfc0\ud83d\udcaa",
-      "duration_sec": 5.0,
-      "start_sec": 39.0,
-      "end_sec": 44.0
+      "duration_sec": 3.5,
+      "start_sec": 39,
+      "end_sec": 42.5
     },
     {
       "id": "2023-09-30-drive-pullup-2",
@@ -394,20 +328,9 @@
       "date": "2023-09-30",
       "source_post_id": "17936767544727804",
       "source_caption": "3v3 tournament runner ups! \ud83c\udfc0\ud83d\udcaa",
-      "duration_sec": 4.5,
-      "start_sec": 64.0,
-      "end_sec": 68.5
-    },
-    {
-      "id": "2023-09-30-pullup-jumper-3",
-      "file": "personal/basketball/highlights/2023-09-30-pullup-jumper-3.mp4",
-      "title": "Pull-up jumper over defender",
-      "date": "2023-09-30",
-      "source_post_id": "17936767544727804",
-      "source_caption": "3v3 tournament runner ups! \ud83c\udfc0\ud83d\udcaa",
-      "duration_sec": 3.0,
-      "start_sec": 70.0,
-      "end_sec": 73.0
+      "duration_sec": 3.5,
+      "start_sec": 64,
+      "end_sec": 67.5
     },
     {
       "id": "2025-02-26-drive-layup",
@@ -460,8 +383,8 @@
       "date": "2025-02-26",
       "source_post_id": "18022107317451216",
       "source_caption": "Year 39, ball is still life \ud83c\udfc0.",
-      "duration_sec": 3.5,
-      "start_sec": 16.0,
+      "duration_sec": 3.0,
+      "start_sec": 16.5,
       "end_sec": 19.5
     },
     {
@@ -504,9 +427,9 @@
       "date": "2025-02-26",
       "source_post_id": "18022107317451216",
       "source_caption": "Year 39, ball is still life \ud83c\udfc0.",
-      "duration_sec": 3.0,
+      "duration_sec": 4.0,
       "start_sec": 40.5,
-      "end_sec": 43.5
+      "end_sec": 44.5
     },
     {
       "id": "2025-02-26-drive-pullup-2",
@@ -542,17 +465,6 @@
       "end_sec": 5.75
     },
     {
-      "id": "2025-07-11-dunk-wide-replay",
-      "file": "personal/basketball/highlights/2025-07-11-dunk-wide-replay.mp4",
-      "title": "Dunk (wide angle, replay)",
-      "date": "2025-07-11",
-      "source_post_id": "18013336799577743",
-      "source_caption": "Old guy dunks \ud83d\udc74\ud83c\udfc0\ud83d\ude05",
-      "duration_sec": 2.17,
-      "start_sec": 6.0,
-      "end_sec": 8.17
-    },
-    {
       "id": "2026-02-01-catch-and-shoot",
       "file": "personal/basketball/highlights/2026-02-01-catch-and-shoot.mp4",
       "title": "Catch-and-shoot jumper",
@@ -581,9 +493,9 @@
       "date": "2026-02-01",
       "source_post_id": "18200412208334492",
       "source_caption": "Saturday night lights \ud83c\udfc0",
-      "duration_sec": 4.5,
+      "duration_sec": 3.5,
       "start_sec": 13.5,
-      "end_sec": 18.0
+      "end_sec": 17
     },
     {
       "id": "2026-02-01-contested-jumper",
@@ -592,9 +504,9 @@
       "date": "2026-02-01",
       "source_post_id": "18200412208334492",
       "source_caption": "Saturday night lights \ud83c\udfc0",
-      "duration_sec": 3.5,
+      "duration_sec": 2.5,
       "start_sec": 24.5,
-      "end_sec": 28.0
+      "end_sec": 27
     },
     {
       "id": "2026-02-25-defensive-contest",
@@ -615,7 +527,7 @@
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
       "duration_sec": 2.25,
-      "start_sec": 5.0,
+      "start_sec": 5,
       "end_sec": 7.25
     },
     {
@@ -636,8 +548,8 @@
       "date": "2026-02-25",
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 2.25,
-      "start_sec": 11.5,
+      "duration_sec": 1.75,
+      "start_sec": 12,
       "end_sec": 13.75
     },
     {
@@ -647,9 +559,9 @@
       "date": "2026-02-25",
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 3.5,
-      "start_sec": 14.0,
-      "end_sec": 17.5
+      "duration_sec": 1.5,
+      "start_sec": 14.5,
+      "end_sec": 16
     },
     {
       "id": "2026-02-25-pullup-jumper-2",
@@ -658,8 +570,8 @@
       "date": "2026-02-25",
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 2.75,
-      "start_sec": 19.5,
+      "duration_sec": 2.25,
+      "start_sec": 20,
       "end_sec": 22.25
     },
     {
@@ -669,20 +581,9 @@
       "date": "2026-02-25",
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 2.75,
+      "duration_sec": 2.25,
       "start_sec": 22.5,
-      "end_sec": 25.25
-    },
-    {
-      "id": "2026-02-25-catch-and-shoot-2",
-      "file": "personal/basketball/highlights/2026-02-25-catch-and-shoot-2.mp4",
-      "title": "Catch-and-shoot jumper",
-      "date": "2026-02-25",
-      "source_post_id": "18063721016317584",
-      "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 4.0,
-      "start_sec": 25.5,
-      "end_sec": 29.5
+      "end_sec": 24.75
     },
     {
       "id": "2026-02-25-pullup-jumper-3",
@@ -691,9 +592,9 @@
       "date": "2026-02-25",
       "source_post_id": "18063721016317584",
       "source_caption": "Mixing in some defense this time \ud83c\udfc0",
-      "duration_sec": 4.5,
+      "duration_sec": 3.5,
       "start_sec": 31.5,
-      "end_sec": 36.0
+      "end_sec": 35
     },
     {
       "id": "2026-02-25-contested-jumper",
@@ -784,17 +685,6 @@
       "end_sec": 41.5
     },
     {
-      "id": "2026-02-26-defensive-contest-rim",
-      "file": "personal/basketball/highlights/2026-02-26-defensive-contest-rim.mp4",
-      "title": "Defensive contest at the rim",
-      "date": "2026-02-26",
-      "source_post_id": "17877721272395269",
-      "source_caption": "Just keep hoopin\u2019 \ud83c\udfc0",
-      "duration_sec": 3.43,
-      "start_sec": 47.0,
-      "end_sec": 50.43
-    },
-    {
       "id": "2026-03-12-pullup-jumper",
       "file": "personal/basketball/highlights/2026-03-12-pullup-jumper.mp4",
       "title": "Pull-up jumper",
@@ -823,9 +713,9 @@
       "date": "2026-03-12",
       "source_post_id": "17962083740908566",
       "source_caption": "Keep at it \ud83c\udfc0",
-      "duration_sec": 3.5,
-      "start_sec": 8.0,
-      "end_sec": 11.5
+      "duration_sec": 4.25,
+      "start_sec": 8.5,
+      "end_sec": 12.75
     },
     {
       "id": "2026-03-12-jumper-off-dribble",
@@ -845,9 +735,9 @@
       "date": "2026-03-12",
       "source_post_id": "17962083740908566",
       "source_caption": "Keep at it \ud83c\udfc0",
-      "duration_sec": 4.5,
-      "start_sec": 17.5,
-      "end_sec": 22.0
+      "duration_sec": 3.5,
+      "start_sec": 18,
+      "end_sec": 21.5
     },
     {
       "id": "2026-03-12-contested-jumper-2",
@@ -856,9 +746,9 @@
       "date": "2026-03-12",
       "source_post_id": "17962083740908566",
       "source_caption": "Keep at it \ud83c\udfc0",
-      "duration_sec": 3.5,
-      "start_sec": 24.0,
-      "end_sec": 27.5
+      "duration_sec": 4.0,
+      "start_sec": 24.5,
+      "end_sec": 28.5
     },
     {
       "id": "2026-03-12-jumper",
@@ -955,20 +845,9 @@
       "date": "2026-03-15",
       "source_post_id": "17861139015543439",
       "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 4.5,
-      "start_sec": 20.5,
-      "end_sec": 25.0
-    },
-    {
-      "id": "2026-03-15-contested-jumper",
-      "file": "personal/basketball/highlights/2026-03-15-contested-jumper.mp4",
-      "title": "Contested jumper",
-      "date": "2026-03-15",
-      "source_post_id": "17861139015543439",
-      "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
       "duration_sec": 3.5,
-      "start_sec": 28.5,
-      "end_sec": 32.0
+      "start_sec": 20.5,
+      "end_sec": 24
     },
     {
       "id": "2026-03-15-fastbreak-layup",
@@ -993,17 +872,6 @@
       "end_sec": 59.25
     },
     {
-      "id": "2026-03-15-contested-jumper-2",
-      "file": "personal/basketball/highlights/2026-03-15-contested-jumper-2.mp4",
-      "title": "Contested jumper",
-      "date": "2026-03-15",
-      "source_post_id": "17861139015543439",
-      "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 4.0,
-      "start_sec": 59.5,
-      "end_sec": 63.5
-    },
-    {
       "id": "2026-03-15-jumper-2",
       "file": "personal/basketball/highlights/2026-03-15-jumper-2.mp4",
       "title": "Jumper",
@@ -1021,9 +889,9 @@
       "date": "2026-03-15",
       "source_post_id": "17861139015543439",
       "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 5.5,
+      "duration_sec": 4.5,
       "start_sec": 67.5,
-      "end_sec": 73.0
+      "end_sec": 72
     },
     {
       "id": "2026-03-15-jumper-3",
@@ -1087,9 +955,9 @@
       "date": "2026-03-27",
       "source_post_id": "18078669581436157",
       "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 5.0,
-      "start_sec": 25.0,
-      "end_sec": 30.0
+      "duration_sec": 4,
+      "start_sec": 25,
+      "end_sec": 29
     },
     {
       "id": "2026-03-27-catch-and-shoot",
@@ -1120,9 +988,9 @@
       "date": "2026-03-27",
       "source_post_id": "18078669581436157",
       "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 3.0,
+      "duration_sec": 7.0,
       "start_sec": 48.5,
-      "end_sec": 51.5
+      "end_sec": 55.5
     },
     {
       "id": "2026-03-27-fastbreak-drive",
@@ -1164,9 +1032,9 @@
       "date": "2026-03-27",
       "source_post_id": "18078669581436157",
       "source_caption": "\ud83c\udfc0\ud83c\udfc0\ud83c\udfc0",
-      "duration_sec": 4.5,
+      "duration_sec": 3.5,
       "start_sec": 69.5,
-      "end_sec": 74.0
+      "end_sec": 73
     },
     {
       "id": "2026-03-27-jumper-7",
@@ -1197,9 +1065,9 @@
       "date": "2026-10-13",
       "source_post_id": "17958853485249856",
       "source_caption": "Keep pushing \ud83c\udfc0",
-      "duration_sec": 4.1,
+      "duration_sec": 3.6,
       "start_sec": 4.9,
-      "end_sec": 9.0
+      "end_sec": 8.5
     },
     {
       "id": "2026-10-13-drive-finish",
@@ -1208,9 +1076,9 @@
       "date": "2026-10-13",
       "source_post_id": "17958853485249856",
       "source_caption": "Keep pushing \ud83c\udfc0",
-      "duration_sec": 7.2,
+      "duration_sec": 6.2,
       "start_sec": 8.8,
-      "end_sec": 16.0
+      "end_sec": 15
     },
     {
       "id": "2026-10-13-catch-and-shoot",
@@ -1230,9 +1098,9 @@
       "date": "2026-10-13",
       "source_post_id": "17958853485249856",
       "source_caption": "Keep pushing \ud83c\udfc0",
-      "duration_sec": 8.14,
-      "start_sec": 23.0,
-      "end_sec": 31.14
+      "duration_sec": 7.64,
+      "start_sec": 23,
+      "end_sec": 30.64
     },
     {
       "id": "2026-10-14-opening-far-hoop",
@@ -1263,9 +1131,9 @@
       "date": "2026-10-14",
       "source_post_id": "18198961729384754",
       "source_caption": "Can\u2019t stop, won\u2019t stop \ud83c\udfc0 #ballislife",
-      "duration_sec": 5.0,
-      "start_sec": 14.0,
-      "end_sec": 19.0
+      "duration_sec": 4,
+      "start_sec": 14,
+      "end_sec": 18
     },
     {
       "id": "2026-10-14-far-hoop-jumper",
@@ -1290,25 +1158,14 @@
       "end_sec": 34.65
     },
     {
-      "id": "2026-10-14-far-hoop-jumper-2",
-      "file": "personal/basketball/highlights/2026-10-14-far-hoop-jumper-2.mp4",
-      "title": "Far-hoop jumper",
-      "date": "2026-10-14",
-      "source_post_id": "18198961729384754",
-      "source_caption": "Can\u2019t stop, won\u2019t stop \ud83c\udfc0 #ballislife",
-      "duration_sec": 4.6,
-      "start_sec": 34.9,
-      "end_sec": 39.5
-    },
-    {
       "id": "2026-10-14-far-hoop-second-look",
       "file": "personal/basketball/highlights/2026-10-14-far-hoop-second-look.mp4",
       "title": "Far-hoop jumper, second look",
       "date": "2026-10-14",
       "source_post_id": "18198961729384754",
       "source_caption": "Can\u2019t stop, won\u2019t stop \ud83c\udfc0 #ballislife",
-      "duration_sec": 5.5,
-      "start_sec": 40.0,
+      "duration_sec": 4.0,
+      "start_sec": 41.5,
       "end_sec": 45.5
     },
     {
@@ -1329,9 +1186,9 @@
       "date": "2026-10-14",
       "source_post_id": "18198961729384754",
       "source_caption": "Can\u2019t stop, won\u2019t stop \ud83c\udfc0 #ballislife",
-      "duration_sec": 7.0,
-      "start_sec": 52.0,
-      "end_sec": 59.0
+      "duration_sec": 5.5,
+      "start_sec": 52,
+      "end_sec": 57.5
     },
     {
       "id": "2026-10-14-closing-shot",
@@ -1495,6 +1352,58 @@
     {
       "id": "2024-07-16-buzzer-beater",
       "reason": "excluded by Jared Nov 29, 2026 (MVP)"
+    },
+    {
+      "id": "2019-06-12-dunk-2",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2019-06-12-dunk-4",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2019-06-12-dunk-6",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2022-09-27-contested-jumper-paint",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2023-03-12-drive-layup-2",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2023-09-30-shot-followup",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2023-09-30-pullup-jumper-3",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2025-07-11-dunk-wide-replay",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2026-02-25-catch-and-shoot-2",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2026-02-26-defensive-contest-rim",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2026-03-15-contested-jumper",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2026-03-15-contested-jumper-2",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
+    },
+    {
+      "id": "2026-10-14-far-hoop-jumper-2",
+      "reason": "removed by Jared in clip review round 1, Nov 30 2026"
     }
   ]
 }
