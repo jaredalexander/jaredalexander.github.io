@@ -1,40 +1,61 @@
-/* Basketball eras deck — Old Man Era.
+/* Basketball eras decks + nav.
  * How it works:
- *  - highlights.json lists individual clip files in `clips[]`. Each clip's
- *    `file` is its path from the site root (personal/basketball/highlights/).
- *  - The player shuffles that list into a deck (Fisher-Yates), plays one
- *    clip file at a time, and never repeats a clip until the whole deck has
- *    played; then it reshuffles. Clips are never stitched together.
- *  - Double-buffered: two <video> elements. The next clip preloads in the
- *    hidden one and swaps in instantly, so there is no black gap between
- *    clips. Videos have no audio tracks; the elements are muted regardless.
+ *  - Two shuffled decks share one player. The Old Man Era deck reads
+ *    highlights.json; the Young Adulthood Era deck reads
+ *    young-adulthood.json (the Flint Tropics era video plus the Chicken
+ *    Express clips). Each deck shuffles its list (Fisher-Yates), plays one
+ *    clip file at a time, and never repeats a clip until the whole deck
+ *    has played; then it reshuffles. Clips are never stitched together.
+ *  - Double-buffered: two <video> elements per deck. The next clip
+ *    preloads in the hidden one and swaps in instantly, so there is no
+ *    black gap between clips. Videos have no audio tracks; the elements
+ *    are muted regardless.
  *  - Blurred backdrop: each deck video has a paired backdrop video
- *    (deck-a-bg / deck-b-bg) playing the same clip, blown up with
- *    object-fit: cover and a heavy blur. It fills the letterbox/pillarbox
- *    area the contained foreground clip leaves empty, so mixed aspect
- *    ratios (portrait, square, landscape) never show black bars. The
- *    backdrop is decorative: it never drives clip changes, and a few
- *    frames of drift from the foreground are invisible through the blur.
- *  - To omit a highlight later: remove its entry from highlights.json.
+ *    playing the same clip, blown up with object-fit: cover and a heavy
+ *    blur. It fills the letterbox/pillarbox area the contained foreground
+ *    clip leaves empty, so mixed aspect ratios (portrait, square,
+ *    landscape) never show black bars. The backdrop is decorative: it
+ *    never drives clip changes, and a few frames of drift from the
+ *    foreground are invisible through the blur.
+ *  - The other era sections each play one looping era video while
+ *    visible (foreground + blurred backdrop kept in sync).
+ *  - Dots jump to their era section; the active dot follows the scroll.
+ *    Only the visible section's videos play; everything else pauses.
+ *  - To omit a clip later: remove its entry from the deck's json.
  *    (Deleting the .mp4 file too is optional.)
  */
-(function () {
-  var A = document.getElementById('deck-a');
-  var B = document.getElementById('deck-b');
-  var Abg = document.getElementById('deck-a-bg');
-  var Bbg = document.getElementById('deck-b-bg');
-  if (!A || !B) return;
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+function playVideo(v) {
+  if (!v) return;
+  var p = v.play();
+  if (p && p.catch) p.catch(function () {});
+}
+
+function startDeck(cfg) {
+  var A = document.getElementById(cfg.front);
+  var B = document.getElementById(cfg.back);
+  var Abg = document.getElementById(cfg.frontBg);
+  var Bbg = document.getElementById(cfg.backBg);
+  if (!A || !B) return null;
 
   var front = A, back = B;
   var frontBg = Abg, backBg = Bbg;
-  var clips = [], deck = [], pos = 0;
+  var clips = [], deck = [], pos = 0, started = false;
 
-  function shuffle(arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-    }
-    return arr;
+  function sectionVisible() {
+    var sec = A.closest('.era');
+    var track = document.getElementById('track');
+    if (!sec || !track) return true;
+    var r = sec.getBoundingClientRect();
+    var tr = track.getBoundingClientRect();
+    return r.top < tr.bottom && r.bottom > tr.top;
   }
 
   function newDeck() {
@@ -51,12 +72,8 @@
   }
 
   function playFront() {
-    var p = front.play();
-    if (p && p.catch) p.catch(function () {});
-    if (frontBg) {
-      var q = frontBg.play();
-      if (q && q.catch) q.catch(function () {});
-    }
+    playVideo(front);
+    playVideo(frontBg);
   }
 
   function swapIn() {
@@ -88,11 +105,11 @@
 
   // A tap anywhere guarantees playback starts if autoplay was held up.
   document.addEventListener('pointerdown', function once() {
-    if (front.paused) playFront();
+    if (front.paused && sectionVisible()) playFront();
     document.removeEventListener('pointerdown', once);
   });
 
-  fetch('personal/basketball/highlights.json')
+  fetch(cfg.jsonUrl)
     .then(function (r) { return r.json(); })
     .then(function (data) {
       clips = data.clips || [];
@@ -100,28 +117,46 @@
       newDeck();
       loadInto(front, frontBg, clipAt(0));
       front.classList.add('on');
-      if (front.readyState >= 2) {
-        playFront();
-      } else {
-        front.addEventListener('canplay', function onCan() {
-          front.removeEventListener('canplay', onCan);
+      if (frontBg) frontBg.classList.add('on');
+      started = true;
+      if (sectionVisible()) {
+        if (front.readyState >= 2) {
           playFront();
-        });
+        } else {
+          front.addEventListener('canplay', function onCan() {
+            front.removeEventListener('canplay', onCan);
+            playFront();
+          });
+        }
       }
       if (deck.length > 1) loadInto(back, backBg, clipAt(1));
     })
     .catch(function () {});
-})();
 
-/* Basketball eras nav + era videos.
- * - Dots jump to their era section; the active dot follows the scroll.
- * - Each era section plays its single era video on loop while visible
- *   (foreground + blurred backdrop kept in sync) and pauses it when
- *   scrolled away, so only one era ever plays at a time.
- * - The Old Man deck pauses when its section scrolls out of view and
- *   resumes when it comes back.
- */
+  return {
+    pause: function () {
+      [A, B, Abg, Bbg].forEach(function (v) { if (v) v.pause(); });
+    },
+    resume: function () {
+      if (started) playFront();
+    }
+  };
+}
+
 (function () {
+  var decks = {
+    'era-old-man': startDeck({
+      front: 'deck-a', back: 'deck-b',
+      frontBg: 'deck-a-bg', backBg: 'deck-b-bg',
+      jsonUrl: 'personal/basketball/highlights.json'
+    }),
+    'era-young-adulting': startDeck({
+      front: 'ya-a', back: 'ya-b',
+      frontBg: 'ya-a-bg', backBg: 'ya-b-bg',
+      jsonUrl: 'personal/basketball/young-adulthood.json'
+    })
+  };
+
   var track = document.getElementById('track');
   if (!track) return;
   var sections = Array.prototype.slice.call(track.querySelectorAll('.era'));
@@ -150,12 +185,8 @@
     if (bg) { try { bg.currentTime = fg.currentTime; } catch (e) {} }
     fg.classList.add('on');
     if (bg) bg.classList.add('on');
-    var p = fg.play();
-    if (p && p.catch) p.catch(function () {});
-    if (bg) {
-      var q = bg.play();
-      if (q && q.catch) q.catch(function () {});
-    }
+    playVideo(fg);
+    playVideo(bg);
   }
 
   function pausePair(fg, bg) {
@@ -163,39 +194,19 @@
     if (bg) { bg.pause(); bg.classList.remove('on'); }
   }
 
-  var deckEls = ['deck-a', 'deck-b', 'deck-a-bg', 'deck-b-bg'].map(function (id) {
-    return document.getElementById(id);
-  });
-
-  function deckPause() {
-    deckEls.forEach(function (v) { if (v) v.pause(); });
-  }
-
-  function deckResume() {
-    var front = document.querySelector('.deck-video.on') || deckEls[0];
-    if (front) {
-      var p = front.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-    var frontBg = document.querySelector('.deck-bg.on') || deckEls[2];
-    if (frontBg) {
-      var q = frontBg.play();
-      if (q && q.catch) q.catch(function () {});
-    }
-  }
-
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var sec = entry.target;
       var fg = sec.querySelector('.era-video');
       var bg = sec.querySelector('.era-bg');
+      var deck = decks[sec.id];
       if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
         setActive(sec.id);
         if (fg) playPair(fg, bg);
-        if (sec.id === 'era-old-man') deckResume();
+        if (deck) deck.resume();
       } else {
         if (fg) pausePair(fg, bg);
-        if (sec.id === 'era-old-man') deckPause();
+        if (deck) deck.pause();
       }
     });
   }, { root: track, threshold: [0.5] });
@@ -210,6 +221,8 @@
         var fg = sec.querySelector('.era-video');
         var bg = sec.querySelector('.era-bg');
         if (fg && fg.paused) playPair(fg, bg);
+        var deck = decks[sec.id];
+        if (deck) deck.resume();
       }
     });
   });
