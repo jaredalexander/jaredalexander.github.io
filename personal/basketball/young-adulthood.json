@@ -1,1 +1,138 @@
-{"clips":[{"duration_sec":35.0,"file":"personal/basketball/eras/era-flint-tropics.mp4","id":"era-flint-tropics","title":"Flint Tropics"},{"duration_sec":2.93,"file":"personal/basketball/eras/chicken-express-block.mp4","id":"chicken-express-block","title":"Block"},{"duration_sec":1.87,"file":"personal/basketball/eras/chicken-express-block-1.mp4","id":"chicken-express-block-1","title":"Block 1"},{"duration_sec":4.73,"file":"personal/basketball/eras/chicken-express-block-2.mp4","id":"chicken-express-block-2","title":"Block 2"},{"duration_sec":3.97,"file":"personal/basketball/eras/chicken-express-defense.mp4","id":"chicken-express-defense","title":"Defense"},{"duration_sec":7.43,"file":"personal/basketball/eras/chicken-express-defense-2.mp4","id":"chicken-express-defense-2","title":"Defense 2"},{"duration_sec":3.3,"file":"personal/basketball/eras/chicken-express-defense-3.mp4","id":"chicken-express-defense-3","title":"Defense 3"},{"duration_sec":6.7,"file":"personal/basketball/eras/chicken-express-layup.mp4","id":"chicken-express-layup","title":"Layup"},{"duration_sec":7.7,"file":"personal/basketball/eras/chicken-express-pass.mp4","id":"chicken-express-pass","title":"Pass"},{"duration_sec":4.63,"file":"personal/basketball/eras/chicken-express-pass-2.mp4","id":"chicken-express-pass-2","title":"Pass 2"},{"duration_sec":7.23,"file":"personal/basketball/eras/chicken-express-pass-3.mp4","id":"chicken-express-pass-3","title":"Pass 3"},{"duration_sec":8.6,"file":"personal/basketball/eras/chicken-express-pass-4.mp4","id":"chicken-express-pass-4","title":"Pass 4"},{"duration_sec":7.7,"file":"personal/basketball/eras/chicken-express-pass-5.mp4","id":"chicken-express-pass-5","title":"Pass 5"},{"duration_sec":9.2,"file":"personal/basketball/eras/chicken-express-shot.mp4","id":"chicken-express-shot","title":"Shot"},{"duration_sec":4.8,"file":"personal/basketball/eras/chicken-express-shot-2.mp4","id":"chicken-express-shot-2","title":"Shot 2"},{"duration_sec":7.8,"file":"personal/basketball/eras/chicken-express-shot-3.mp4","id":"chicken-express-shot-3","title":"Shot 3"}],"how_it_works":"The player shuffles the clips array, plays one clip file at a time, and never concatenates videos. To omit a clip, remove its entry from clips (and optionally delete its file). To add one, cut a new clip file into personal/basketball/eras/ and add an entry here.","version":1}
+{
+  "clips": [
+    {
+      "id": "flint-tropic-shot",
+      "file": "personal/basketball/eras/flint-tropic-shot.mp4",
+      "title": "Opening shot",
+      "duration_sec": 6
+    },
+    {
+      "id": "flint-tropic-jumper",
+      "file": "personal/basketball/eras/flint-tropic-jumper.mp4",
+      "title": "Jumper",
+      "duration_sec": 8
+    },
+    {
+      "id": "flint-tropic-drive",
+      "file": "personal/basketball/eras/flint-tropic-drive.mp4",
+      "title": "Drive / defense",
+      "duration_sec": 6
+    },
+    {
+      "id": "flint-tropic-jumper-2",
+      "file": "personal/basketball/eras/flint-tropic-jumper-2.mp4",
+      "title": "Jumper + fast break",
+      "duration_sec": 7
+    },
+    {
+      "id": "flint-tropic-shot-2",
+      "file": "personal/basketball/eras/flint-tropic-shot-2.mp4",
+      "title": "Shot",
+      "duration_sec": 7
+    },
+    {
+      "id": "flint-tropic-play",
+      "file": "personal/basketball/eras/flint-tropic-play.mp4",
+      "title": "Far-end play",
+      "duration_sec": 9
+    },
+    {
+      "id": "flint-tropic-dunk",
+      "file": "personal/basketball/eras/flint-tropic-dunk.mp4",
+      "title": "Slow-mo dunk",
+      "duration_sec": 6
+    },
+    {
+      "duration_sec": 2.93,
+      "file": "personal/basketball/eras/chicken-express-block.mp4",
+      "id": "chicken-express-block",
+      "title": "Block"
+    },
+    {
+      "duration_sec": 1.87,
+      "file": "personal/basketball/eras/chicken-express-block-1.mp4",
+      "id": "chicken-express-block-1",
+      "title": "Block 1"
+    },
+    {
+      "duration_sec": 4.73,
+      "file": "personal/basketball/eras/chicken-express-block-2.mp4",
+      "id": "chicken-express-block-2",
+      "title": "Block 2"
+    },
+    {
+      "duration_sec": 3.97,
+      "file": "personal/basketball/eras/chicken-express-defense.mp4",
+      "id": "chicken-express-defense",
+      "title": "Defense"
+    },
+    {
+      "duration_sec": 7.43,
+      "file": "personal/basketball/eras/chicken-express-defense-2.mp4",
+      "id": "chicken-express-defense-2",
+      "title": "Defense 2"
+    },
+    {
+      "duration_sec": 3.3,
+      "file": "personal/basketball/eras/chicken-express-defense-3.mp4",
+      "id": "chicken-express-defense-3",
+      "title": "Defense 3"
+    },
+    {
+      "duration_sec": 6.7,
+      "file": "personal/basketball/eras/chicken-express-layup.mp4",
+      "id": "chicken-express-layup",
+      "title": "Layup"
+    },
+    {
+      "duration_sec": 7.7,
+      "file": "personal/basketball/eras/chicken-express-pass.mp4",
+      "id": "chicken-express-pass",
+      "title": "Pass"
+    },
+    {
+      "duration_sec": 4.63,
+      "file": "personal/basketball/eras/chicken-express-pass-2.mp4",
+      "id": "chicken-express-pass-2",
+      "title": "Pass 2"
+    },
+    {
+      "duration_sec": 7.23,
+      "file": "personal/basketball/eras/chicken-express-pass-3.mp4",
+      "id": "chicken-express-pass-3",
+      "title": "Pass 3"
+    },
+    {
+      "duration_sec": 8.6,
+      "file": "personal/basketball/eras/chicken-express-pass-4.mp4",
+      "id": "chicken-express-pass-4",
+      "title": "Pass 4"
+    },
+    {
+      "duration_sec": 7.7,
+      "file": "personal/basketball/eras/chicken-express-pass-5.mp4",
+      "id": "chicken-express-pass-5",
+      "title": "Pass 5"
+    },
+    {
+      "duration_sec": 9.2,
+      "file": "personal/basketball/eras/chicken-express-shot.mp4",
+      "id": "chicken-express-shot",
+      "title": "Shot"
+    },
+    {
+      "duration_sec": 4.8,
+      "file": "personal/basketball/eras/chicken-express-shot-2.mp4",
+      "id": "chicken-express-shot-2",
+      "title": "Shot 2"
+    },
+    {
+      "duration_sec": 7.8,
+      "file": "personal/basketball/eras/chicken-express-shot-3.mp4",
+      "id": "chicken-express-shot-3",
+      "title": "Shot 3"
+    }
+  ],
+  "how_it_works": "The player shuffles the clips array, plays one clip file at a time, and never concatenates videos. To omit a clip, remove its entry from clips (and optionally delete its file). To add one, cut a new clip file into personal/basketball/eras/ and add an entry here.",
+  "version": 1
+}
