@@ -1,12 +1,18 @@
 /* Basketball eras decks + nav.
  * How it works:
- *  - Two shuffled decks share one player. The Old Man Era deck reads
+ *  - Five decks share one player. The Old Man Era deck reads
  *    highlights.json; the Young Adulthood Era deck reads
  *    young-adulthood.json (the Flint Tropics highlight clips plus the
- *    Chicken Express clips). Each deck shuffles its list (Fisher-Yates),
- *    plays one clip file at a time, and never repeats a clip until the
- *    whole deck has played; then it reshuffles. Clips are never stitched
- *    together. Tapping the playing clip skips to the next one in the deck.
+ *    Chicken Express clips). Each of those two shuffles its list
+ *    (Fisher-Yates), plays one clip file at a time, and never repeats a
+ *    clip until the whole deck has played; then it reshuffles. Clips are
+ *    never stitched together. Tapping the playing clip skips to the next
+ *    one in the deck.
+ *  - The Little League, Middle School, and High School eras are ordered
+ *    decks (little-league.json, middle-school.json, high-school.json):
+ *    they play their clips in listed order and loop back to the start,
+ *    never shuffled, because the order tells the story. Tapping the
+ *    playing clip skips to the next one, same as the shuffled decks.
  *  - Double-buffered: two <video> elements per deck. The next clip
  *    preloads in the hidden one and swaps in instantly, so there is no
  *    black gap between clips. Videos have no audio tracks; the elements
@@ -60,7 +66,8 @@ function startDeck(cfg) {
   }
 
   function newDeck() {
-    deck = shuffle(clips.map(function (_, i) { return i; }));
+    deck = clips.map(function (_, i) { return i; });
+    if (!cfg.ordered) deck = shuffle(deck);
     pos = 0;
   }
 
@@ -175,6 +182,24 @@ function startDeck(cfg) {
       front: 'ya-a', back: 'ya-b',
       frontBg: 'ya-a-bg', backBg: 'ya-b-bg',
       jsonUrl: 'personal/basketball/young-adulthood.json'
+    }),
+    'era-little-league': startDeck({
+      front: 'll-a', back: 'll-b',
+      frontBg: 'll-a-bg', backBg: 'll-b-bg',
+      jsonUrl: 'personal/basketball/little-league.json',
+      ordered: true
+    }),
+    'era-middle-school': startDeck({
+      front: 'ms-a', back: 'ms-b',
+      frontBg: 'ms-a-bg', backBg: 'ms-b-bg',
+      jsonUrl: 'personal/basketball/middle-school.json',
+      ordered: true
+    }),
+    'era-high-school': startDeck({
+      front: 'hs-a', back: 'hs-b',
+      frontBg: 'hs-a-bg', backBg: 'hs-b-bg',
+      jsonUrl: 'personal/basketball/high-school.json',
+      ordered: true
     })
   };
 
