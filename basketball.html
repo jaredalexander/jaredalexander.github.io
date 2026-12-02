@@ -184,6 +184,9 @@ body { overflow: hidden; }
 #track .stage { position: absolute; inset: 0; }
 #track .deck-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; opacity: 0; }
 #track .deck-video.on { opacity: 1; }
+/* The hidden deck video still covers the whole stage, so without this it
+ * sits on top of the playing one half the time and eats the tap. */
+#track .deck-video:not(.on) { pointer-events: none; }
 /* Blurred backdrop: a second copy of the same clip, blown up and blurred,
  * fills the letterbox/pillarbox area so there is never a black bar. The
  * foreground clip stays whole (contain); the backdrop is decorative only. */
