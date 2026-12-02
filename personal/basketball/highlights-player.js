@@ -2,10 +2,11 @@
  * How it works:
  *  - Two shuffled decks share one player. The Old Man Era deck reads
  *    highlights.json; the Young Adulthood Era deck reads
- *    young-adulthood.json (the Flint Tropics era video plus the Chicken
- *    Express clips). Each deck shuffles its list (Fisher-Yates), plays one
- *    clip file at a time, and never repeats a clip until the whole deck
- *    has played; then it reshuffles. Clips are never stitched together.
+ *    young-adulthood.json (the Flint Tropics highlight clips plus the
+ *    Chicken Express clips). Each deck shuffles its list (Fisher-Yates),
+ *    plays one clip file at a time, and never repeats a clip until the
+ *    whole deck has played; then it reshuffles. Clips are never stitched
+ *    together. Tapping the playing clip skips to the next one in the deck.
  *  - Double-buffered: two <video> elements per deck. The next clip
  *    preloads in the hidden one and swaps in instantly, so there is no
  *    black gap between clips. Videos have no audio tracks; the elements
@@ -88,20 +89,40 @@ function startDeck(cfg) {
     if (following) loadInto(back, backBg, following);
   }
 
-  function advance() {
+  var lastAdvanceAt = 0;
+  var swapPending = false;
+
+  function advance(fromTap) {
+    if (swapPending) return;
+    var now = Date.now();
+    if (fromTap && now - lastAdvanceAt < 500) return;
+    lastAdvanceAt = now;
     pos += 1;
     var reshuffled = false;
     if (pos >= deck.length) { newDeck(); reshuffled = true; }
     if (reshuffled) loadInto(back, backBg, clipAt(pos));
     if (back.readyState >= 2) { swapIn(); return; }
+    swapPending = true;
     back.addEventListener('canplay', function onReady() {
       back.removeEventListener('canplay', onReady);
+      swapPending = false;
       swapIn();
     });
   }
 
-  front.addEventListener('ended', advance);
-  back.addEventListener('ended', advance);
+  front.addEventListener('ended', function () { advance(false); });
+  back.addEventListener('ended', function () { advance(false); });
+
+  // Tapping the playing clip skips to the next one in the deck.
+  // Only the visible (front) element while it is actually playing;
+  // a tap on a paused clip just resumes it via the pointerdown handler.
+  function onTap() {
+    if (!started || !sectionVisible()) return;
+    if (this !== front || front.paused) return;
+    advance(true);
+  }
+  A.addEventListener('click', onTap);
+  B.addEventListener('click', onTap);
 
   // A tap anywhere guarantees playback starts if autoplay was held up.
   document.addEventListener('pointerdown', function once() {
