@@ -96,6 +96,7 @@ function startDeck(cfg) {
   }
 
   function swapIn() {
+    endGuardTrips = 0;
     back.classList.add('on');
     front.classList.remove('on');
     if (backBg) backBg.classList.add('on');
@@ -128,8 +129,31 @@ function startDeck(cfg) {
     });
   }
 
-  front.addEventListener('ended', function () { advance(false); });
-  back.addEventListener('ended', function () { advance(false); });
+  var endGuardTrips = 0;
+
+  // The deck advances on the 'ended' event, so a spurious 'ended' skips
+  // a clip mid-play. That can happen when the stream stalls and the
+  // browser treats the buffered part as the whole clip: 'ended' fires
+  // while currentTime is well short of duration. Only trust 'ended' when
+  // the clip genuinely reached its end; otherwise rewind half a second
+  // and resume from there (up to 3 tries, then move on rather than freeze).
+  function onEnded() {
+    if (this !== front) return;
+    var dur = front.duration;
+    if (isFinite(dur) && front.currentTime < dur - 1) {
+      if (endGuardTrips < 3) {
+        endGuardTrips += 1;
+        front.currentTime = Math.max(0, front.currentTime - 0.5);
+        playVideo(front);
+        return;
+      }
+    }
+    endGuardTrips = 0;
+    advance(false);
+  }
+
+  front.addEventListener('ended', onEnded);
+  back.addEventListener('ended', onEnded);
 
   // Tap vs long-press on the playing clip: a short tap skips to the next
   // clip; holding past 350ms fast-forwards at 2x until release. If a
