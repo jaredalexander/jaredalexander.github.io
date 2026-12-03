@@ -7,7 +7,9 @@
  *    (Fisher-Yates), plays one clip file at a time, and never repeats a
  *    clip until the whole deck has played; then it reshuffles. Clips are
  *    never stitched together. Tapping the playing clip skips to the next
- *    one in the deck.
+ *    one in the deck. Holding the playing clip fast-forwards it at 2x
+ *    until release; if a clip ends mid-hold, the next clip keeps playing
+ *    at 2x until the finger lifts.
  *  - The Little League, Middle School, and High School eras are ordered
  *    decks (little-league.json, middle-school.json, high-school.json):
  *    they play their clips in listed order and loop back to the start,
@@ -55,6 +57,9 @@ function startDeck(cfg) {
   var front = A, back = B;
   var frontBg = Abg, backBg = Bbg;
   var clips = [], deck = [], pos = 0, started = false;
+  var fastForward = false;
+  var pressTimer = null;
+  var pressTarget = null;
 
   function sectionVisible() {
     var sec = A.closest('.era');
@@ -79,7 +84,13 @@ function startDeck(cfg) {
     if (bg) { bg.src = clip.file; bg.load(); }
   }
 
+  function applyRate(v) {
+    if (v) v.playbackRate = fastForward ? 2 : 1;
+  }
+
   function playFront() {
+    applyRate(front);
+    applyRate(frontBg);
     playVideo(front);
     playVideo(frontBg);
   }
@@ -120,16 +131,52 @@ function startDeck(cfg) {
   front.addEventListener('ended', function () { advance(false); });
   back.addEventListener('ended', function () { advance(false); });
 
-  // Tapping the playing clip skips to the next one in the deck.
-  // Only the visible (front) element while it is actually playing;
-  // a tap on a paused clip just resumes it via the pointerdown handler.
-  function onTap() {
+  // Tap vs long-press on the playing clip: a short tap skips to the next
+  // clip; holding past 350ms fast-forwards at 2x until release. If a
+  // clip ends mid-hold, the next clip keeps playing at 2x (playFront
+  // applies the held rate) until the finger lifts.
+  function startFastForward() {
+    fastForward = true;
+    applyRate(front);
+    applyRate(frontBg);
+  }
+
+  function stopFastForward() {
+    if (!fastForward) return;
+    fastForward = false;
+    applyRate(front);
+    applyRate(frontBg);
+  }
+
+  function onPressStart() {
     if (!started || !sectionVisible()) return;
     if (this !== front || front.paused) return;
-    advance(true);
+    pressTarget = this;
+    pressTimer = setTimeout(function () {
+      pressTimer = null;
+      startFastForward();
+    }, 350);
   }
-  A.addEventListener('click', onTap);
-  B.addEventListener('click', onTap);
+
+  function onPressEnd(e) {
+    if (pressTimer) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+      if (pressTarget === front && e.target === pressTarget && !front.paused) {
+        advance(true);
+      }
+    } else if (fastForward) {
+      stopFastForward();
+    }
+    pressTarget = null;
+  }
+
+  A.addEventListener('pointerdown', onPressStart);
+  B.addEventListener('pointerdown', onPressStart);
+  window.addEventListener('pointerup', onPressEnd);
+  window.addEventListener('pointercancel', onPressEnd);
+  A.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  B.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   // A tap anywhere guarantees playback starts if autoplay was held up.
   document.addEventListener('pointerdown', function once() {
@@ -163,6 +210,9 @@ function startDeck(cfg) {
 
   return {
     pause: function () {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      pressTarget = null;
+      stopFastForward();
       [A, B, Abg, Bbg].forEach(function (v) { if (v) v.pause(); });
     },
     resume: function () {
@@ -257,6 +307,36 @@ function startDeck(cfg) {
     });
   }, { root: track, threshold: [0.5] });
   sections.forEach(function (s) { observer.observe(s); });
+
+  // Long-press fast-forward on the single-video eras (College): hold for
+  // 2x, release for normal speed. No tap-to-advance there (one video).
+  sections.forEach(function (sec) {
+    var fg = sec.querySelector('.era-video');
+    if (!fg) return;
+    var bg = sec.querySelector('.era-bg');
+    var timer = null, ff = false;
+    fg.addEventListener('pointerdown', function () {
+      if (fg.paused) return;
+      timer = setTimeout(function () {
+        timer = null;
+        ff = true;
+        fg.playbackRate = 2;
+        if (bg) bg.playbackRate = 2;
+      }, 350);
+    });
+    function endPress() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (ff) {
+        ff = false;
+        fg.playbackRate = 1;
+        if (bg) bg.playbackRate = 1;
+      }
+    }
+    fg.addEventListener('pointerup', endPress);
+    fg.addEventListener('pointercancel', endPress);
+    fg.addEventListener('pointerleave', endPress);
+    fg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
 
   // A tap anywhere guarantees playback starts if autoplay was held up.
   document.addEventListener('pointerdown', function () {
