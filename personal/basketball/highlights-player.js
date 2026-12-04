@@ -6,15 +6,18 @@
  *    Chicken Express clips). Each of those two shuffles its list
  *    (Fisher-Yates), plays one clip file at a time, and never repeats a
  *    clip until the whole deck has played; then it reshuffles. Clips are
- *    never stitched together. Tapping the playing clip skips to the next
- *    one in the deck. Holding the playing clip fast-forwards it at 2x
+ *    never stitched together. Tapping the right half of the playing clip
+ *    goes to the next one (back to the start from the last clip); tapping
+ *    the left half goes back one (or restarts the clip if already on the
+ *    first). Holding the playing clip fast-forwards it at 2x
  *    until release; if a clip ends mid-hold, the next clip keeps playing
  *    at 2x until the finger lifts.
  *  - The Little League, Middle School, and High School eras are ordered
  *    decks (little-league.json, middle-school.json, high-school.json):
  *    they play their clips in listed order and loop back to the start,
- *    never shuffled, because the order tells the story. Tapping the
- *    playing clip skips to the next one, same as the shuffled decks.
+ *    never shuffled, because the order tells the story. Tap navigation
+ *    works the same as the shuffled decks (right half next, left half
+ *    back).
  *  - Double-buffered: two <video> elements per deck. The next clip
  *    preloads in the hidden one and swaps in instantly, so there is no
  *    black gap between clips. Videos have no audio tracks; the elements
@@ -129,6 +132,43 @@ function startDeck(cfg) {
     });
   }
 
+  // Jump to an absolute deck position (used for going back one clip):
+  // loads that clip into the hidden buffer and swaps it in when ready.
+  function showClipAt(targetPos) {
+    if (swapPending) return;
+    var now = Date.now();
+    if (now - lastAdvanceAt < 500) return;
+    lastAdvanceAt = now;
+    pos = targetPos;
+    loadInto(back, backBg, clipAt(pos));
+    if (back.readyState >= 2) { swapIn(); return; }
+    swapPending = true;
+    back.addEventListener('canplay', function onReady() {
+      back.removeEventListener('canplay', onReady);
+      swapPending = false;
+      swapIn();
+    });
+  }
+
+  function restartCurrent() {
+    endGuardTrips = 0;
+    front.currentTime = 0;
+    if (frontBg) { try { frontBg.currentTime = 0; } catch (e) {} }
+    playFront();
+  }
+
+  // Left-half tap: back one clip; on the first clip, restart it instead.
+  function retreat() {
+    if (pos <= 0) {
+      var now = Date.now();
+      if (now - lastAdvanceAt < 500) return;
+      lastAdvanceAt = now;
+      restartCurrent();
+      return;
+    }
+    showClipAt(pos - 1);
+  }
+
   var endGuardTrips = 0;
 
   // The deck advances on the 'ended' event, so a spurious 'ended' skips
@@ -155,8 +195,10 @@ function startDeck(cfg) {
   front.addEventListener('ended', onEnded);
   back.addEventListener('ended', onEnded);
 
-  // Tap vs long-press on the playing clip: a short tap skips to the next
-  // clip; holding past 350ms fast-forwards at 2x until release. If a
+  // Tap vs long-press on the playing clip: a short tap navigates — right
+  // half goes to the next clip (back to the start from the last one),
+  // left half goes back one clip (or restarts the clip if already on the
+  // first). Holding past 350ms fast-forwards at 2x until release. If a
   // clip ends mid-hold, the next clip keeps playing at 2x (playFront
   // applies the held rate) until the finger lifts.
   function startFastForward() {
@@ -187,7 +229,13 @@ function startDeck(cfg) {
       clearTimeout(pressTimer);
       pressTimer = null;
       if (pressTarget === front && e.target === pressTarget && !front.paused) {
-        advance(true);
+        var r = front.getBoundingClientRect();
+        var x = (e.clientX != null) ? e.clientX : r.left + r.width;
+        if (x < r.left + r.width / 2) {
+          retreat();
+        } else {
+          advance(true);
+        }
       }
     } else if (fastForward) {
       stopFastForward();
