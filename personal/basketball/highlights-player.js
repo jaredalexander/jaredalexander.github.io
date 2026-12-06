@@ -19,6 +19,11 @@
  *    never shuffled, because the order tells the story. Tap navigation
  *    works the same as the shuffled decks (right half next, left half
  *    back).
+ *  - Clip labels: a deck clip may carry a `label` (e.g. "Varsity"). The
+ *    label is a DOM overlay on the player, never burned into the video:
+ *    it shows top-left for the first 5 seconds of that clip, fading
+ *    out during the last second. A tap while the label is up dismisses
+ *    it instead of skipping the clip.
  *  - Double-buffered: two <video> elements per deck. The next clip
  *    preloads in the hidden one and swaps in instantly, so there is no
  *    black gap between clips. Videos have no audio tracks; the elements
@@ -115,6 +120,8 @@ function startDeck(cfg) {
     playFront();
     var following = pos + 1 < deck.length ? clipAt(pos + 1) : null;
     if (following) loadInto(back, backBg, following);
+    labelDismissed = false;
+    showLabel();
   }
 
   var lastAdvanceAt = 0;
@@ -161,6 +168,8 @@ function startDeck(cfg) {
     front.currentTime = 0;
     if (frontBg) { try { frontBg.currentTime = 0; } catch (e) {} }
     playFront();
+    labelDismissed = false;
+    showLabel();
   }
 
   // Left-half tap: back one clip; on the first clip, restart it instead.
@@ -200,6 +209,60 @@ function startDeck(cfg) {
 
   front.addEventListener('ended', onEnded);
   back.addEventListener('ended', onEnded);
+
+  // Clip label overlay: a deck clip may carry a `label` (e.g. "Varsity").
+  // The label is a DOM overlay on the player, never burned into the
+  // video. It shows top-left for the first 5 seconds of that clip,
+  // fading out during the last second; a tap while it is up dismisses
+  // it instead of skipping the clip. The fade is driven by video time
+  // (timeupdate), not a wall clock, so pausing holds the label still.
+  var labelEl = null;
+  var labelShowing = false;
+  var labelDismissed = false;
+  var stage = A.closest('.stage');
+  if (stage) {
+    labelEl = document.createElement('div');
+    labelEl.className = 'clip-label';
+    labelEl.setAttribute('aria-hidden', 'true');
+    stage.appendChild(labelEl);
+  }
+
+  function hideLabel() {
+    labelShowing = false;
+    if (labelEl) labelEl.classList.remove('on', 'fading');
+  }
+
+  function showLabel() {
+    var clip = clips[deck[pos]];
+    if (!labelEl || !clip || !clip.label || labelDismissed || (front.currentTime || 0) >= 5) {
+      hideLabel();
+      return;
+    }
+    labelEl.textContent = clip.label;
+    labelEl.classList.remove('fading');
+    labelEl.classList.add('on');
+    labelShowing = true;
+    updateLabelFade();
+  }
+
+  function dismissLabel() {
+    labelDismissed = true;
+    hideLabel();
+  }
+
+  function updateLabelFade() {
+    if (!labelShowing || !labelEl) return;
+    var t = front.currentTime || 0;
+    if (t >= 5) { hideLabel(); return; }
+    labelEl.classList.toggle('fading', t >= 4);
+  }
+
+  function onLabelTime() {
+    if (this !== front) return;
+    updateLabelFade();
+  }
+  A.addEventListener('timeupdate', onLabelTime);
+  B.addEventListener('timeupdate', onLabelTime);
 
   // Tap vs long-press on the playing clip: a short tap navigates — right
   // half goes to the next clip (back to the start from the last one),
@@ -259,12 +322,18 @@ function startDeck(cfg) {
       clearTimeout(pressTimer);
       pressTimer = null;
       if (!multiTouch && pressTarget === front && e.target === pressTarget && !front.paused) {
-        var r = front.getBoundingClientRect();
-        var x = (e.clientX != null) ? e.clientX : r.left + r.width;
-        if (x < r.left + r.width / 2) {
-          retreat();
+        if (labelShowing) {
+          // A tap while the clip label is up just dismisses the label;
+          // it does not skip the clip.
+          dismissLabel();
         } else {
-          advance(true);
+          var r = front.getBoundingClientRect();
+          var x = (e.clientX != null) ? e.clientX : r.left + r.width;
+          if (x < r.left + r.width / 2) {
+            retreat();
+          } else {
+            advance(true);
+          }
         }
       }
     } else if (fastForward) {
@@ -297,6 +366,7 @@ function startDeck(cfg) {
       front.classList.add('on');
       if (frontBg) frontBg.classList.add('on');
       started = true;
+      showLabel();
       if (sectionVisible()) {
         if (front.readyState >= 2) {
           playFront();
@@ -318,10 +388,11 @@ function startDeck(cfg) {
       activePointers = {};
       multiTouch = false;
       stopFastForward();
+      hideLabel();
       [A, B, Abg, Bbg].forEach(function (v) { if (v) v.pause(); });
     },
     resume: function () {
-      if (started) playFront();
+      if (started) { playFront(); showLabel(); }
     }
   };
 }

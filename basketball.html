@@ -194,6 +194,13 @@ body { overflow: hidden; }
 #track .deck-bg.on { opacity: 1; }
 #track .era-label { position: absolute; left: 20px; bottom: 20px; color: #fff; font-family: Roboto, sans-serif; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; text-shadow: 0 1px 8px rgba(0,0,0,.6); z-index: 3; }
 #track .era-label .sub { display: block; font-size: 11px; letter-spacing: .14em; margin-top: 5px; opacity: .75; }
+/* Clip label overlay (player DOM only, never burned into the video):
+ * shows the clip's `label` top-left for its first 5 seconds, fading
+ * out during the last second. pointer-events: none so it never eats
+ * a tap — the player handles tap-to-dismiss. */
+#track .clip-label { position: absolute; top: max(20px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); z-index: 4; color: #fff; font-family: Roboto, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); opacity: 0; pointer-events: none; }
+#track .clip-label.on { opacity: 1; }
+#track .clip-label.fading { opacity: 0; transition: opacity 1s ease; }
 #track .dot-rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 3; }
 #track .dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.45); cursor: pointer; }
 #track .dot.active { background: #fff; }
@@ -202,7 +209,7 @@ body { overflow: hidden; }
 .birdseye-header .nav .wsite-menu-item { color: #000000; }
 .birdseye-header .hamburger span, .birdseye-header .hamburger span:before, .birdseye-header .hamburger span:after { background: #000000; }
 
-@media (max-width: 860px) { #track .era-label { left: 16px; bottom: 16px; } }
+@media (max-width: 860px) { #track .era-label { left: 16px; bottom: 16px; } #track .clip-label { top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); font-size: 20px; } }
 </style>
 <div id="track" aria-label="Basketball highlights">
   <section class="era" id="era-old-man" data-era="old-man" aria-label="Old Man Era">
