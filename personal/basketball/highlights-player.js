@@ -22,8 +22,8 @@
  *  - Clip labels: a deck clip may carry a `label` (e.g. "Varsity"). The
  *    label is a DOM overlay on the player, never burned into the video:
  *    it shows top-left for the first 5 seconds of that clip, fading
- *    out during the last second. A tap while the label is up dismisses
- *    it instead of skipping the clip.
+ *    out during the last second. A tap while the label is up clears it
+ *    and still skips as normal — it never disables the skip.
  *  - Double-buffered: two <video> elements per deck. The next clip
  *    preloads in the hidden one and swaps in instantly, so there is no
  *    black gap between clips. Videos have no audio tracks; the elements
@@ -213,8 +213,8 @@ function startDeck(cfg) {
   // Clip label overlay: a deck clip may carry a `label` (e.g. "Varsity").
   // The label is a DOM overlay on the player, never burned into the
   // video. It shows top-left for the first 5 seconds of that clip,
-  // fading out during the last second; a tap while it is up dismisses
-  // it instead of skipping the clip. The fade is driven by video time
+  // fading out during the last second; a tap while it is up clears it
+  // and still skips as normal. The fade is driven by video time
   // (timeupdate), not a wall clock, so pausing holds the label still.
   var labelEl = null;
   var labelShowing = false;
@@ -322,18 +322,15 @@ function startDeck(cfg) {
       clearTimeout(pressTimer);
       pressTimer = null;
       if (!multiTouch && pressTarget === front && e.target === pressTarget && !front.paused) {
-        if (labelShowing) {
-          // A tap while the clip label is up just dismisses the label;
-          // it does not skip the clip.
-          dismissLabel();
+        // A tap while the clip label is up clears the label AND still
+        // skips as normal — dismissing the label never disables the skip.
+        if (labelShowing) dismissLabel();
+        var r = front.getBoundingClientRect();
+        var x = (e.clientX != null) ? e.clientX : r.left + r.width;
+        if (x < r.left + r.width / 2) {
+          retreat();
         } else {
-          var r = front.getBoundingClientRect();
-          var x = (e.clientX != null) ? e.clientX : r.left + r.width;
-          if (x < r.left + r.width / 2) {
-            retreat();
-          } else {
-            advance(true);
-          }
+          advance(true);
         }
       }
     } else if (fastForward) {
