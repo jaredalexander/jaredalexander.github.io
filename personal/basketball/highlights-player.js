@@ -11,7 +11,8 @@
  *    the left half goes back one (or restarts the clip if already on the
  *    first). Holding the playing clip fast-forwards it at 2x
  *    until release; if a clip ends mid-hold, the next clip keeps playing
- *    at 2x until the finger lifts.
+ *    at 2x until the finger lifts. Pinch-zooming (two fingers) never
+ *    fast-forwards or skips a clip.
  *  - The Little League, Middle School, and High School eras are ordered
  *    decks (little-league.json, middle-school.json, high-school.json):
  *    they play their clips in listed order and loop back to the start,
@@ -63,6 +64,11 @@ function startDeck(cfg) {
   var fastForward = false;
   var pressTimer = null;
   var pressTarget = null;
+  // Multi-touch tracking: a second finger (e.g. pinch-zoom) must never
+  // start or stick fast-forward. activePointers holds the pointerIds
+  // currently down; multiTouch is set when a press involved >1 pointer.
+  var activePointers = {};
+  var multiTouch = false;
 
   function sectionVisible() {
     var sec = A.closest('.era');
@@ -201,6 +207,12 @@ function startDeck(cfg) {
   // first). Holding past 350ms fast-forwards at 2x until release. If a
   // clip ends mid-hold, the next clip keeps playing at 2x (playFront
   // applies the held rate) until the finger lifts.
+  // Multi-touch (e.g. pinch-zoom) is not a tap or a hold: the second
+  // finger cancels the hold timer and stops 2x, and a multi-touch
+  // press never navigates. Previously the second finger's pointerdown
+  // overwrote pressTimer, orphaning the first timer so it fired later
+  // with no pointer event left to turn 2x off — that was the stuck
+  // fast-forward after zooming.
   function startFastForward() {
     fastForward = true;
     applyRate(front);
@@ -214,9 +226,22 @@ function startDeck(cfg) {
     applyRate(frontBg);
   }
 
-  function onPressStart() {
+  function onPressStart(e) {
     if (!started || !sectionVisible()) return;
     if (this !== front || front.paused) return;
+    var id = (e && e.pointerId != null) ? e.pointerId : 'mouse';
+    if (activePointers[id]) return;
+    activePointers[id] = true;
+    if (Object.keys(activePointers).length > 1) {
+      // Second finger: this is a pinch-zoom (or another multi-touch
+      // gesture), not a long-press. Cancel any pending fast-forward
+      // and stop it if it already started, so zooming never sticks
+      // at 2x and never skips a clip.
+      multiTouch = true;
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      stopFastForward();
+      return;
+    }
     pressTarget = this;
     pressTimer = setTimeout(function () {
       pressTimer = null;
@@ -225,10 +250,15 @@ function startDeck(cfg) {
   }
 
   function onPressEnd(e) {
+    var id = (e && e.pointerId != null) ? e.pointerId : 'mouse';
+    if (!activePointers[id]) return;
+    delete activePointers[id];
+    if (Object.keys(activePointers).length > 0) return;
+    // Every finger is up: this press is over.
     if (pressTimer) {
       clearTimeout(pressTimer);
       pressTimer = null;
-      if (pressTarget === front && e.target === pressTarget && !front.paused) {
+      if (!multiTouch && pressTarget === front && e.target === pressTarget && !front.paused) {
         var r = front.getBoundingClientRect();
         var x = (e.clientX != null) ? e.clientX : r.left + r.width;
         if (x < r.left + r.width / 2) {
@@ -240,6 +270,7 @@ function startDeck(cfg) {
     } else if (fastForward) {
       stopFastForward();
     }
+    multiTouch = false;
     pressTarget = null;
   }
 
@@ -284,6 +315,8 @@ function startDeck(cfg) {
     pause: function () {
       if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
       pressTarget = null;
+      activePointers = {};
+      multiTouch = false;
       stopFastForward();
       [A, B, Abg, Bbg].forEach(function (v) { if (v) v.pause(); });
     },
@@ -387,21 +420,39 @@ function startDeck(cfg) {
     if (!fg) return;
     var bg = sec.querySelector('.era-bg');
     var timer = null, ff = false;
-    fg.addEventListener('pointerdown', function () {
+    var pointers = {};
+    function setRate(rate) {
+      fg.playbackRate = rate;
+      if (bg) bg.playbackRate = rate;
+    }
+    fg.addEventListener('pointerdown', function (e) {
       if (fg.paused) return;
+      var id = (e && e.pointerId != null) ? e.pointerId : 'mouse';
+      if (pointers[id]) return;
+      pointers[id] = true;
+      if (Object.keys(pointers).length > 1) {
+        // Second finger: pinch-zoom, not a long-press. Cancel the
+        // hold timer and stop 2x so zooming never sticks at 2x.
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (ff) { ff = false; setRate(1); }
+        return;
+      }
       timer = setTimeout(function () {
         timer = null;
         ff = true;
-        fg.playbackRate = 2;
-        if (bg) bg.playbackRate = 2;
+        setRate(2);
       }, 350);
     });
-    function endPress() {
+    function endPress(e) {
+      if (e && e.pointerId != null) {
+        if (!pointers[e.pointerId]) return;
+        delete pointers[e.pointerId];
+        if (Object.keys(pointers).length > 0) return;
+      }
       if (timer) { clearTimeout(timer); timer = null; }
       if (ff) {
         ff = false;
-        fg.playbackRate = 1;
-        if (bg) bg.playbackRate = 1;
+        setRate(1);
       }
     }
     fg.addEventListener('pointerup', endPress);
