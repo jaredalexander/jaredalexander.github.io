@@ -22,6 +22,7 @@
 <link href='https://cdn2.editmysite.com/fonts/Roboto/font.css?2' rel='stylesheet' type='text/css' />
 <link href='https://cdn2.editmysite.com/fonts/Droid_Serif/font.css?2' rel='stylesheet' type='text/css' />
 <link href='https://cdn2.editmysite.com/fonts/Roboto/font.css?2' rel='stylesheet' type='text/css' />
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet" />
 <style type='text/css'>
 .wsite-elements.wsite-not-footer:not(.wsite-header-elements) div.paragraph, .wsite-elements.wsite-not-footer:not(.wsite-header-elements) p, .wsite-elements.wsite-not-footer:not(.wsite-header-elements) .product-block .product-title, .wsite-elements.wsite-not-footer:not(.wsite-header-elements) .product-description, .wsite-elements.wsite-not-footer:not(.wsite-header-elements) .wsite-form-field label, .wsite-elements.wsite-not-footer:not(.wsite-header-elements) .wsite-form-field label, #wsite-content div.paragraph, #wsite-content p, #wsite-content .product-block .product-title, #wsite-content .product-description, #wsite-content .wsite-form-field label, #wsite-content .wsite-form-field label, .blog-sidebar div.paragraph, .blog-sidebar p, .blog-sidebar .wsite-form-field label, .blog-sidebar .wsite-form-field label {font-family:"Roboto" !important;}
 #wsite-content div.paragraph, #wsite-content p, #wsite-content .product-block .product-title, #wsite-content .product-description, #wsite-content .wsite-form-field label, #wsite-content .wsite-form-field label, .blog-sidebar div.paragraph, .blog-sidebar p, .blog-sidebar .wsite-form-field label, .blog-sidebar .wsite-form-field label {color:#626262 !important;}
@@ -214,8 +215,155 @@ body { overflow: hidden; }
 .birdseye-header .hamburger span, .birdseye-header .hamburger span:before, .birdseye-header .hamburger span:after { background: #000000; }
 
 @media (max-width: 860px) { #track .era-label { left: 16px; bottom: 16px; } #track .clip-label { top: max(70px, calc(env(safe-area-inset-top) + 20px)); left: max(16px, env(safe-area-inset-left)); font-size: 20px; } }
+
+/* NBA Jam (2010 HD) adaptive full-bleed arcade hero intro section */
+#track .hero-jam {
+  background: #06070f;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.jam-cabinet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #06070f;
+}
+#jam-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Animated downward call-to-action revealed right after the dunk */
+#jam-cta {
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 28px 9px;
+  border: 2px solid #ffba2e;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(32, 18, 42, 0.94) 0%, rgba(12, 9, 24, 0.96) 100%);
+  color: #ffe866;
+  font-family: "Russo One", Impact, sans-serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(255, 110, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.1), filter 0.2s;
+}
+#jam-cta.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  animation: jamCtaGlow 1.6s ease-in-out infinite;
+}
+#jam-cta:hover, #jam-cta:focus-visible {
+  filter: brightness(1.12);
+  outline: none;
+}
+.jam-cta-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.68;
+  font-style: normal;
+  font-size: 13px;
+}
+.jam-cta-arrows span {
+  display: block;
+  color: #ff6b00;
+  animation: jamArrowBounce 1.1s ease-in-out infinite;
+}
+.jam-cta-arrows span:nth-child(2) {
+  color: #ffbe19;
+  animation-delay: 0.16s;
+}
+.jam-cta-arrows span:nth-child(3) {
+  color: #fff385;
+  animation-delay: 0.32s;
+}
+@keyframes jamArrowBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+@keyframes jamCtaGlow {
+  0%, 100% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 110, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  50% { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 175, 25, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+}
+#jam-replay {
+  position: absolute;
+  left: 20px;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 6px;
+  background: rgba(12, 10, 24, 0.82);
+  color: #f8fafc;
+  font-family: "Russo One", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.35s ease, border-color 0.2s, color 0.2s;
+}
+#jam-replay.visible {
+  opacity: 0.88;
+  pointer-events: auto;
+}
+#jam-replay:hover {
+  opacity: 1;
+  border-color: #ffe866;
+  color: #ffe866;
+}
+@media (max-width: 860px) {
+  #jam-cta {
+    font-size: 13px;
+    padding: 11px 22px 8px;
+    bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+  }
+  #jam-replay {
+    left: 14px;
+    bottom: auto;
+    top: max(126px, calc(env(safe-area-inset-top) + 118px));
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+}
 </style>
 <div id="track" aria-label="Basketball highlights">
+  <section class="era hero-jam" id="era-intro" data-era="intro" aria-label="Basketball Intro">
+    <div class="jam-cabinet">
+      <canvas id="jam-canvas" role="img" aria-label="NBA Jam HD style animation of Jared jumping on fire from the 3-point line for a slam dunk"></canvas>
+    </div>
+    <button id="jam-replay" type="button" aria-label="Replay dunk animation">&#8634; REPLAY</button>
+    <button id="jam-cta" type="button" aria-label="Scroll down to browse basketball eras">
+      <span>Browse Basketball Eras</span>
+      <span class="jam-cta-arrows" aria-hidden="true">
+        <span>&#9660;</span>
+        <span>&#9660;</span>
+        <span>&#9660;</span>
+      </span>
+    </button>
+  </section>
   <section class="era" id="era-old-man" data-era="old-man" aria-label="Old Man Era">
     <div class="stage">
       <video id="deck-a-bg" class="deck-bg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -269,7 +417,8 @@ body { overflow: hidden; }
     <div class="era-label">Little League Era<span class="sub">Sterling Bullets · Knicks</span></div>
   </section>
   <nav class="dot-rail" aria-label="Eras">
-    <button class="dot active" type="button" data-target="era-old-man" aria-label="Old Man Era" aria-current="true"></button>
+    <button class="dot active" type="button" data-target="era-intro" aria-label="Intro" aria-current="true"></button>
+    <button class="dot" type="button" data-target="era-old-man" aria-label="Old Man Era"></button>
     <button class="dot" type="button" data-target="era-young-adulting" aria-label="Young Adulthood Era"></button>
     <button class="dot" type="button" data-target="era-uva" aria-label="College Era"></button>
     <button class="dot" type="button" data-target="era-high-school" aria-label="High School Era"></button>
@@ -277,6 +426,7 @@ body { overflow: hidden; }
     <button class="dot" type="button" data-target="era-little-league" aria-label="Little League Era"></button>
   </nav>
 </div>
+<script src="personal/basketball/jam-intro.js?v=3"></script>
 <script src="personal/basketball/highlights-player.js"></script>
   </div><!-- /.wrapper -->
 
