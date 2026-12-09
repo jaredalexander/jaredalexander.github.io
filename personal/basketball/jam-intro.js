@@ -1105,11 +1105,17 @@
 
   var track = document.getElementById('track');
   if (track && 'IntersectionObserver' in window) {
+    var hasLeftView = false;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          if (hasLeftView && !reducedMotion) {
+            hasLeftView = false;
+            resetAnimation();
+          }
           start();
         } else {
+          if (elapsed > 0.25) hasLeftView = true;
           pause();
         }
       });
