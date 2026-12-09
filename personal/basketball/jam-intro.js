@@ -76,11 +76,11 @@
     return img;
   }
 
-  var ASSET_V = '?v=3';
+  var ASSET_V = '?v=4';
   var arenaImg = loadImg('personal/basketball/jam-arena-hd.jpg' + ASSET_V);
   var launchImg = loadImg('personal/basketball/jam-jared-dribble.png' + ASSET_V);
   var dunkImg = loadImg('personal/basketball/jam-jared-dunk.png' + ASSET_V);
-  var pointImg = loadImg('personal/basketball/jam-jared-point.png' + ASSET_V);
+  var spinImg = loadImg('personal/basketball/jam-jared-spin.png' + ASSET_V);
 
   // Particle systems
   var flames = [];
@@ -210,7 +210,7 @@
     return { x: hx - rx, y: hy - ry };
   }
 
-  function drawBasketballHD(x, y, radius, onFire, t) {
+  function drawBasketballHD(x, y, radius, onFire, t, spinMode) {
     ctx.save();
 
     if (onFire) {
@@ -243,6 +243,14 @@
       ctx.restore();
     }
 
+    // Subtle fingertip contact shadow underneath when spinning on finger
+    if (spinMode) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + radius + 1, radius * 0.32, 3, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     var ballGrad = ctx.createRadialGradient(
       x - radius * 0.32, y - radius * 0.32, radius * 0.12,
       x, y, radius
@@ -253,9 +261,10 @@
       ballGrad.addColorStop(0.75, '#d94808');
       ballGrad.addColorStop(1, '#6e1900');
     } else {
-      ballGrad.addColorStop(0, '#f5923e');
-      ballGrad.addColorStop(0.5, '#d65d18');
-      ballGrad.addColorStop(1, '#6b2507');
+      ballGrad.addColorStop(0, '#f79c42');
+      ballGrad.addColorStop(0.45, '#d95e16');
+      ballGrad.addColorStop(0.85, '#9c3608');
+      ballGrad.addColorStop(1, '#5c1e04');
     }
     ctx.fillStyle = ballGrad;
     ctx.beginPath();
@@ -269,19 +278,44 @@
     ctx.strokeStyle = 'rgba(35, 10, 2, 0.72)';
     ctx.lineWidth = 2;
     ctx.translate(x, y);
-    ctx.rotate(t * 7);
-    ctx.beginPath();
-    ctx.moveTo(-radius, 0);
-    ctx.lineTo(radius, 0);
-    ctx.moveTo(0, -radius);
-    ctx.lineTo(0, radius);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(-radius * 0.85, 0, radius * 0.75, -Math.PI * 0.45, Math.PI * 0.45);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(radius * 0.85, 0, radius * 0.75, Math.PI * 0.55, Math.PI * 1.45);
-    ctx.stroke();
+
+    if (spinMode) {
+      // Realistic 3D vertical-axis finger spin: horizontal equator + sweeping longitude seams!
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius, radius * 0.18, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      var spinPhase = (t * 15) % (Math.PI * 2);
+      for (var s = 0; s < 3; s++) {
+        var theta = spinPhase + (s * Math.PI) / 3;
+        var rx = Math.abs(Math.cos(theta)) * radius;
+        if (rx > 0.8) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, radius, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Subtle motion-blur gleam near top of spinning ball
+      ctx.fillStyle = 'rgba(255, 240, 200, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(-radius * 0.22, -radius * 0.36, radius * 0.42, radius * 0.16, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.rotate(t * 7);
+      ctx.beginPath();
+      ctx.moveTo(-radius, 0);
+      ctx.lineTo(radius, 0);
+      ctx.moveTo(0, -radius);
+      ctx.lineTo(0, radius);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-radius * 0.85, 0, radius * 0.75, -Math.PI * 0.45, Math.PI * 0.45);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(radius * 0.85, 0, radius * 0.75, Math.PI * 0.55, Math.PI * 1.45);
+      ctx.stroke();
+    }
     ctx.restore();
 
     ctx.restore();
@@ -704,6 +738,7 @@
     var ballY = TAKEOFF_Y - 56;
     var ballR = 19;
     var showBall = true;
+    var ballSpinningOnFinger = false;
     var desiredCamX = TAKEOFF_X + 70;
 
     if (t < T_COIL_END) {
@@ -803,36 +838,56 @@
           py = dropStartY + (LAND_Y - 126 - dropStartY) * (dp * dp);
           pRot = 0.46 * (1 - dp);
         } else {
-          activeSprite = pointImg;
-          spriteW = 220; spriteH = 275;
+          activeSprite = spinImg;
+          spriteW = 296; spriteH = 296;
           px = LAND_X;
           py = LAND_Y;
           var lb = Math.sin(((dp - 0.88) / 0.12) * Math.PI);
           scaleY = 1 - lb * 0.08;
           scaleX = 1 + lb * 0.06;
         }
-        desiredCamX = LAND_X + 20;
+        desiredCamX = LAND_X + 10;
       }
       floorY = LAND_Y;
 
       if (Math.random() < 0.7) spawnFlame(RIM_X, RIM_Y + 20, 0, -55, 2, 20);
       if (Math.random() < 0.55) spawnSparks(RIM_X, RIM_Y + 16, 0, -50, 2, 125);
     } else {
+      // Phase 4: Landed — facing camera, smiling, spinning the basketball on his fingertip!
       var postT = t - T_LAND_END;
-      activeSprite = pointImg;
-      spriteW = 220; spriteH = 275;
+      activeSprite = spinImg;
+      spriteW = 296; spriteH = 296;
       px = LAND_X;
       py = LAND_Y;
       floorY = LAND_Y;
-      desiredCamX = LAND_X + 18;
-      var breathe = Math.sin(t * 4.5) * 0.012;
+      desiredCamX = LAND_X;
+      var breathe = Math.sin(t * 4.2) * 0.012;
       scaleY = 1 + breathe;
       scaleX = 1 - breathe * 0.5;
 
-      var bt2 = (T_LAND_END - T_FLIGHT_END - 0.36) + postT;
-      ballX = RIM_X + 5 + bt2 * 175;
-      ballY = LAND_Y - ballR - Math.abs(Math.sin(bt2 * 8.2)) * 90 * Math.exp(-bt2 * 1.6);
-      showBall = ballX < W + ballR + 10;
+      // Exact fingertip world position on jam-jared-spin.png:
+      // Measured normalized fingertip = (0.2739, 0.1818), feet anchored at 0.9682
+      var tipLocalX = (0.2739 - 0.5) * spriteW * scaleX;
+      var tipLocalY = (0.1818 - 0.9682) * spriteH * scaleY;
+      var targetBallX = px + tipLocalX;
+      var targetBallY = py + tipLocalY - ballR + 2;
+
+      // Smoothly bounce the dunked ball right up onto Jared's raised fingertip!
+      var catchDur = 0.34;
+      if (postT < catchDur) {
+        var cp2 = postT / catchDur;
+        var easeOut = 1 - Math.pow(1 - cp2, 2);
+        var startBX = RIM_X + 5 + (T_LAND_END - T_FLIGHT_END - 0.36) * 175;
+        var startBY = LAND_Y - ballR - 45;
+        ballX = startBX + (targetBallX - startBX) * easeOut;
+        ballY = startBY + (targetBallY - startBY) * easeOut - Math.sin(cp2 * Math.PI) * 90;
+        ballSpinningOnFinger = cp2 > 0.65;
+      } else {
+        ballX = targetBallX;
+        ballY = targetBallY + Math.sin(t * 12) * 0.8;
+        ballSpinningOnFinger = true;
+      }
+      showBall = true;
 
       if (netFireIntensity > 0.08) {
         if (Math.random() < 0.45 * netFireIntensity) {
@@ -943,11 +998,12 @@
 
     // 6. Subtle glossy hardwood floor reflection when standing
     if (!isAirborne && activeSprite._ready) {
+      var feetAnchor = activeSprite === spinImg ? 0.9682 : 0.94;
       ctx.save();
       ctx.globalAlpha = 0.14;
       ctx.translate(px, floorY + 4);
       ctx.scale(scaleX, -scaleY * 0.38);
-      ctx.drawImage(activeSprite, -spriteW / 2, -spriteH * 0.94, spriteW, spriteH);
+      ctx.drawImage(activeSprite, -spriteW / 2, -spriteH * feetAnchor, spriteW, spriteH);
       ctx.restore();
     }
 
@@ -956,6 +1012,7 @@
 
     // 8. HD Jared #50 Sprite
     if (activeSprite._ready) {
+      var feetFrac = activeSprite === spinImg ? 0.9682 : 0.94;
       ctx.save();
       if (isAirborne) {
         ctx.translate(px, py);
@@ -971,14 +1028,14 @@
           ctx.shadowColor = 'rgba(255, 120, 15, 0.65)';
           ctx.shadowBlur = 20;
         }
-        ctx.drawImage(activeSprite, -spriteW / 2, -spriteH * 0.94, spriteW, spriteH);
+        ctx.drawImage(activeSprite, -spriteW / 2, -spriteH * feetFrac, spriteW, spriteH);
       }
       ctx.restore();
     }
 
-    // 9. HD Flaming Basketball
+    // 9. HD Basketball (flaming during dunk, smoothly spinning on fingertip after!)
     if (showBall) {
-      drawBasketballHD(ballX, ballY, ballR, t < T_LAND_END + 0.4, t);
+      drawBasketballHD(ballX, ballY, ballR, t < T_LAND_END + 0.35, t, ballSpinningOnFinger);
     }
 
     // 10. Burning Net (fades out cleanly a few seconds after the dunk)
