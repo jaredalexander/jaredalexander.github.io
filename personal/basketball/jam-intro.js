@@ -76,11 +76,12 @@
     return img;
   }
 
-  var ASSET_V = '?v=4';
+  var ASSET_V = '?v=5';
   var arenaImg = loadImg('personal/basketball/jam-arena-hd.jpg' + ASSET_V);
   var launchImg = loadImg('personal/basketball/jam-jared-dribble.png' + ASSET_V);
   var dunkImg = loadImg('personal/basketball/jam-jared-dunk.png' + ASSET_V);
   var spinImg = loadImg('personal/basketball/jam-jared-spin.png' + ASSET_V);
+  var ballImg = loadImg('personal/basketball/jam-basketball-hd.png' + ASSET_V);
 
   // Particle systems
   var flames = [];
@@ -245,78 +246,75 @@
 
     // Subtle fingertip contact shadow underneath when spinning on finger
     if (spinMode) {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
       ctx.beginPath();
-      ctx.ellipse(x, y + radius + 1, radius * 0.32, 3, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y + radius + 1, radius * 0.34, 3, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    var ballGrad = ctx.createRadialGradient(
-      x - radius * 0.32, y - radius * 0.32, radius * 0.12,
-      x, y, radius
-    );
-    if (onFire) {
-      ballGrad.addColorStop(0, '#fff49c');
-      ballGrad.addColorStop(0.3, '#ff941a');
-      ballGrad.addColorStop(0.75, '#d94808');
-      ballGrad.addColorStop(1, '#6e1900');
-    } else {
-      ballGrad.addColorStop(0, '#f79c42');
-      ballGrad.addColorStop(0.45, '#d95e16');
-      ballGrad.addColorStop(0.85, '#9c3608');
-      ballGrad.addColorStop(1, '#5c1e04');
-    }
-    ctx.fillStyle = ballGrad;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fill();
+    if (ballImg._ready) {
+      var d = radius * 2;
+      if (spinMode) {
+        // Photorealistic 3D horizontal finger-spin:
+        // Scroll the real pebbled-leather basketball texture horizontally inside
+        // a clipped sphere while keeping fixed 3D arena lighting & specular gloss!
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.clip();
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, radius - 0.5, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.strokeStyle = 'rgba(35, 10, 2, 0.72)';
-    ctx.lineWidth = 2;
-    ctx.translate(x, y);
+        // Base pebbled-leather fill so edges never show seams during wrap
+        ctx.drawImage(ballImg, x - radius, y - radius, d, d);
 
-    if (spinMode) {
-      // Realistic 3D vertical-axis finger spin: horizontal equator + sweeping longitude seams!
-      ctx.beginPath();
-      ctx.ellipse(0, 0, radius, radius * 0.18, 0, 0, Math.PI * 2);
-      ctx.stroke();
+        // Scroll two zoomed texture tiles horizontally for realistic high-speed spin
+        var tileW = d * 1.32;
+        var tileH = d * 1.24;
+        var scrollX = ((t * 175) % tileW);
+        ctx.globalAlpha = 0.88;
+        ctx.drawImage(ballImg, x - radius - scrollX, y - tileH / 2, tileW, tileH);
+        ctx.drawImage(ballImg, x - radius - scrollX + tileW, y - tileH / 2, tileW, tileH);
+        ctx.globalAlpha = 1;
 
-      var spinPhase = (t * 15) % (Math.PI * 2);
-      for (var s = 0; s < 3; s++) {
-        var theta = spinPhase + (s * Math.PI) / 3;
-        var rx = Math.abs(Math.cos(theta)) * radius;
-        if (rx > 0.8) {
+        // Re-apply fixed 3D spherical arena shading & top-left spotlight sheen
+        var sphereShade = ctx.createRadialGradient(
+          x - radius * 0.32, y - radius * 0.34, radius * 0.12,
+          x, y, radius * 1.05
+        );
+        sphereShade.addColorStop(0, 'rgba(255, 245, 220, 0.24)');
+        sphereShade.addColorStop(0.42, 'rgba(255, 255, 255, 0)');
+        sphereShade.addColorStop(0.76, 'rgba(15, 6, 2, 0.22)');
+        sphereShade.addColorStop(1, 'rgba(8, 3, 1, 0.62)');
+        ctx.fillStyle = sphereShade;
+        ctx.fillRect(x - radius, y - radius, d, d);
+
+        ctx.restore();
+      } else {
+        // Photorealistic 3D leather basketball rotating in flight / dunk / bounce
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(t * 7.5);
+        ctx.drawImage(ballImg, -radius, -radius, d, d);
+        if (onFire) {
+          // Warm firelight glow over the leather surface while ON FIRE
+          ctx.globalCompositeOperation = 'lighter';
+          var hotGlow = ctx.createRadialGradient(-radius * 0.2, -radius * 0.2, 2, 0, 0, radius);
+          hotGlow.addColorStop(0, 'rgba(255, 220, 110, 0.42)');
+          hotGlow.addColorStop(0.65, 'rgba(255, 95, 10, 0.24)');
+          hotGlow.addColorStop(1, 'rgba(255, 40, 0, 0)');
+          ctx.fillStyle = hotGlow;
           ctx.beginPath();
-          ctx.ellipse(0, 0, rx, radius, 0, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.restore();
       }
-
-      // Subtle motion-blur gleam near top of spinning ball
-      ctx.fillStyle = 'rgba(255, 240, 200, 0.22)';
-      ctx.beginPath();
-      ctx.ellipse(-radius * 0.22, -radius * 0.36, radius * 0.42, radius * 0.16, -0.25, 0, Math.PI * 2);
-      ctx.fill();
     } else {
-      ctx.rotate(t * 7);
+      // Lightweight fallback while ballImg loads
+      ctx.fillStyle = '#d95e16';
       ctx.beginPath();
-      ctx.moveTo(-radius, 0);
-      ctx.lineTo(radius, 0);
-      ctx.moveTo(0, -radius);
-      ctx.lineTo(0, radius);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(-radius * 0.85, 0, radius * 0.75, -Math.PI * 0.45, Math.PI * 0.45);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(radius * 0.85, 0, radius * 0.75, Math.PI * 0.55, Math.PI * 1.45);
-      ctx.stroke();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
-    ctx.restore();
 
     ctx.restore();
   }
