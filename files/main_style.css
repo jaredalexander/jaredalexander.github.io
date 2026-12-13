@@ -493,23 +493,48 @@ html[data-theme="dark"] .wsite-background-13 {
 	background-color: #0f141b !important;
 }
 html[data-theme="dark"] .main-wrap h2,
-html[data-theme="dark"] .main-wrap h2 font,
-html[data-theme="dark"] .wsite-content-title,
-html[data-theme="dark"] .wsite-content-title font,
+html[data-theme="dark"] .main-wrap h2 *,
+html[data-theme="dark"] .main-wrap h3,
+html[data-theme="dark"] .main-wrap h3 *,
+html[data-theme="dark"] .main-wrap .wsite-content-title,
+html[data-theme="dark"] .main-wrap .wsite-content-title *,
 html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section h2,
+html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section h2 *,
 html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section font {
 	color: #f1f5f9 !important;
 }
+/* Keep hero text over the bright Home hero photo dark/black for high contrast */
+html[data-theme="dark"] body.wsite-page-index .wsite-header-section .wsite-content-title,
+html[data-theme="dark"] body.wsite-page-index .wsite-header-section .wsite-content-title *,
+html[data-theme="dark"] body.wsite-page-index .wsite-header-section h2,
+html[data-theme="dark"] body.wsite-page-index .wsite-header-section h2 * {
+	color: #111827 !important;
+}
 html[data-theme="dark"] .main-wrap .paragraph,
-html[data-theme="dark"] .main-wrap .paragraph font,
+html[data-theme="dark"] .main-wrap .paragraph *,
 html[data-theme="dark"] .main-wrap p,
+html[data-theme="dark"] .main-wrap p *,
 html[data-theme="dark"] .main-wrap li,
+html[data-theme="dark"] .main-wrap li *,
 html[data-theme="dark"] .wsite-form-label,
 html[data-theme="dark"] .wsite-form-sublabel {
-	color: #cbd5e1 !important;
+	color: #d6dee8 !important;
 }
-html[data-theme="dark"] .main-wrap a:not(.wsite-button) {
-	color: #8fb8e6;
+html[data-theme="dark"] .main-wrap a:not(.wsite-button),
+html[data-theme="dark"] .main-wrap a:not(.wsite-button) * {
+	color: #8fb8e6 !important;
+}
+
+/* Rounded corners on Home page images & galleries */
+body.wsite-page-index .main-wrap .wsite-image img {
+	border-radius: 14px;
+}
+body.wsite-page-index .main-wrap .galleryImageHolder {
+	border-radius: 14px;
+	overflow: hidden;
+}
+body.wsite-page-index .main-wrap .galleryInnerImageHolder img {
+	border-radius: 14px;
 }
 html[data-theme="dark"] .main-wrap hr.styled-hr {
 	background-color: rgba(226, 232, 240, 0.16) !important;
