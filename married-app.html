@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Married App - Jared Alexander</title>
+		<meta name="description" content="The story of The Married App — built by Jared Alexander for his own wedding and used by couples and guests across iOS and Android." />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link id="wsite-base-style" rel="stylesheet" type="text/css" href="https://cdn2.editmysite.com/css/sites.css?buildTime=1234" />
+		<link rel="stylesheet" type="text/css" href="https://cdn2.editmysite.com/css/old/fancybox.css?1234" />
+		<link rel="stylesheet" type="text/css" href="https://cdn2.editmysite.com/css/social-icons.css?buildtime=1234" media="screen,projection" />
+		<link rel="stylesheet" type="text/css" href="files/main_style.css?1749347577" title="wsite-theme-css" />
+		<link href="https://cdn2.editmysite.com/fonts/Montserrat/font.css?2" rel="stylesheet" type="text/css" />
+		<link href="https://cdn2.editmysite.com/fonts/Roboto/font.css?2" rel="stylesheet" type="text/css" />
+		<link href="https://cdn2.editmysite.com/fonts/Droid_Serif/font.css?2" rel="stylesheet" type="text/css" />
+		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+		<script src="files/templateArtifacts.js?1749347503"></script>
+		<script>
+		var STATIC_BASE = '//cdn1.editmysite.com/';
+		var ASSETS_BASE = '//cdn2.editmysite.com/';
+		var STYLE_PREFIX = 'wsite';
+		</script>
+		<script src="https://cdn2.editmysite.com/js/jquery-1.8.3.min.js"></script>
+		<script type="text/javascript" src="https://cdn2.editmysite.com/js/lang/en/stl.js?buildTime=1234&"></script>
+		<script src="https://cdn2.editmysite.com/js/site/main.js?buildTime=1234"></script>
+		<script type="text/javascript">
+			function initCustomerAccountsModels() {}
+			_W = _W || {}; _W.securePrefix = 'UNSET';
+			_W.customerLocale = "en_US";
+			_W.themePlugins = [];
+			var IS_ARCHIVE = 1;
+			function initFlyouts() {
+				initPublishedFlyoutMenus(
+					[{"id":"402212399507382450","title":"Home","url":"index.html","target":"","nav_menu":false,"nonclickable":false},{"id":"402212399507382451","title":"Passions","target":"","nav_menu":false,"nonclickable":true,"children":[{"id":"402212399507382452","title":"Basketball","url":"basketball.html","target":"","nav_menu":false,"nonclickable":false},{"id":"402212399507382453","title":"My First App Store Journey","url":"married-app.html","target":"","nav_menu":false,"nonclickable":false}]},{"id":"561211921528951075","title":"Contact Me","url":"contact-me.html","target":"","nav_menu":false,"nonclickable":false}],
+					"402212399507382453",
+					'',
+					'active',
+					false,
+					{"navigation\/item":"<li {{#id}}id=\"{{id}}\"{{\/id}} class=\"wsite-menu-item-wrap\">\n\t<a\n\t\t{{^nonclickable}}\n\t\t\t{{^nav_menu}}\n\t\t\t\thref=\"{{url}}\"\n\t\t\t{{\/nav_menu}}\n\t\t{{\/nonclickable}}\n\t\t{{#target}}\n\t\t\ttarget=\"{{target}}\"\n\t\t{{\/target}}\n\t\tclass=\"wsite-menu-item\"\n\t\t>\n\t\t{{{title_html}}}\n\t<\/a>\n\t{{#has_children}}{{> navigation\/flyout\/list}}{{\/has_children}}\n<\/li>\n","navigation\/flyout\/list":"<div class=\"wsite-menu-wrap\" style=\"display:none\">\n\t<ul class=\"wsite-menu\">\n\t\t{{#children}}{{> navigation\/flyout\/item}}{{\/children}}\n\t<\/ul>\n<\/div>\n","navigation\/flyout\/item":"<li {{#id}}id=\"{{id}}\"{{\/id}}\n\tclass=\"wsite-menu-subitem-wrap {{#is_current}}wsite-nav-current{{\/is_current}}\"\n\t>\n\t<a\n\t\t{{^nonclickable}}\n\t\t\t{{^nav_menu}}\n\t\t\t\thref=\"{{url}}\"\n\t\t\t{{\/nav_menu}}\n\t\t{{\/nonclickable}}\n\t\t{{#target}}\n\t\t\ttarget=\"{{target}}\"\n\t\t{{\/target}}\n\t\tclass=\"wsite-menu-subitem\"\n\t\t>\n\t\t<span class=\"wsite-menu-title\">\n\t\t\t{{{title_html}}}\n\t\t<\/span>{{#has_children}}<span class=\"wsite-menu-arrow\">&gt;<\/span>{{\/has_children}}\n\t<\/a>\n\t{{#has_children}}{{> navigation\/flyout\/list}}{{\/has_children}}\n<\/li>\n"},
+					{}
+				);
+			}
+		</script>
+
+		<style>
+			:root {
+				--ma-bg: #fbf9f6;
+				--ma-surface: #ffffff;
+				--ma-surface-soft: #f3efe9;
+				--ma-ink: #1e242c;
+				--ma-muted: #5a6470;
+				--ma-slate: #5c738a;
+				--ma-slate-dark: #1d2938;
+				--ma-accent: #b87c65;
+				--ma-gold: #c99a49;
+				--ma-border: rgba(30, 36, 44, 0.1);
+				--ma-radius: 16px;
+				--ma-shadow: 0 12px 36px rgba(24, 32, 44, 0.08);
+			}
+
+			html { scroll-behavior: smooth; }
+			body.wsite-page-married-app {
+				background: var(--ma-bg);
+				color: var(--ma-ink);
+				font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			/* Solid white site header matching basketball.html */
+			.birdseye-header {
+				background: #ffffff !important;
+				border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+			}
+			.birdseye-header .nav .wsite-menu-item {
+				color: #000000;
+				font-family: "Roboto", sans-serif !important;
+				font-weight: 700 !important;
+				font-size: 14px !important;
+			}
+			.birdseye-header .hamburger span,
+			.birdseye-header .hamburger span:before,
+			.birdseye-header .hamburger span:after {
+				background: #000000;
+			}
+
+			/* Page layout container */
+			.ma-page {
+				padding-top: 84px;
+				overflow-x: hidden;
+			}
+			.ma-container {
+				width: min(1120px, calc(100% - 40px));
+				margin: 0 auto;
+			}
+			.ma-section {
+				padding: 88px 0;
+				scroll-margin-top: 88px;
+			}
+			.ma-section--alt {
+				background: var(--ma-surface-soft);
+			}
+			.ma-section--dark {
+				background: radial-gradient(circle at 20% 20%, #2c3d52 0%, #16202c 70%, #101720 100%);
+				color: #f8fafc;
+			}
+
+			/* Typography */
+			.ma-eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: var(--ma-accent);
+				margin-bottom: 14px;
+			}
+			.ma-section--dark .ma-eyebrow {
+				color: #e4ba72;
+			}
+			.ma-h1, .ma-h2, .ma-h3 {
+				font-family: "Playfair Display", "Droid Serif", Georgia, serif;
+				font-weight: 700;
+				letter-spacing: -0.015em;
+				line-height: 1.15;
+				margin: 0 0 18px;
+				color: var(--ma-ink);
+			}
+			.ma-section--dark .ma-h2,
+			.ma-section--dark .ma-h3 {
+				color: #ffffff;
+			}
+			.ma-h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+			.ma-h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); }
+			.ma-h3 { font-size: 1.3rem; }
+			.ma-lead {
+				font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+				line-height: 1.7;
+				color: var(--ma-muted);
+				max-width: 66ch;
+				margin: 0;
+			}
+			.ma-section--dark .ma-lead {
+				color: rgba(241, 245, 249, 0.8);
+			}
+			.ma-p {
+				font-size: 1.02rem;
+				line-height: 1.78;
+				color: #3d4652;
+				margin: 0 0 18px;
+			}
+			.ma-section-head {
+				max-width: 720px;
+				margin-bottom: 48px;
+			}
+			.ma-section-head--center {
+				margin-left: auto;
+				margin-right: auto;
+				text-align: center;
+			}
+			.ma-section-head--center .ma-lead {
+				margin-left: auto;
+				margin-right: auto;
+			}
+
+			/* Hero */
+			.ma-hero {
+				position: relative;
+				padding: 76px 0 84px;
+				background:
+					radial-gradient(circle at 12% 18%, rgba(164, 184, 202, 0.28), transparent 46%),
+					radial-gradient(circle at 86% 24%, rgba(201, 154, 73, 0.16), transparent 44%),
+					linear-gradient(180deg, #ffffff 0%, var(--ma-bg) 100%);
+				border-bottom: 1px solid var(--ma-border);
+			}
+			.ma-hero-grid {
+				display: grid;
+				grid-template-columns: 1.15fr 0.85fr;
+				gap: 48px;
+				align-items: center;
+			}
+			.ma-hero-title-row {
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				margin-bottom: 20px;
+			}
+			.ma-hero-title-row .ma-h1 {
+				margin: 0;
+			}
+			.ma-app-icon {
+				width: 72px;
+				height: 72px;
+				border-radius: 18px;
+				box-shadow: 0 10px 26px rgba(30, 42, 58, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.06);
+				flex-shrink: 0;
+			}
+			.ma-hero-meta {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.ma-hero-meta strong {
+				font-size: 13px;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--ma-slate);
+			}
+			.ma-hero-meta span {
+				font-size: 14px;
+				color: var(--ma-muted);
+			}
+			.ma-pill-nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				margin-top: 30px;
+			}
+			.ma-pill {
+				display: inline-flex;
+				align-items: center;
+				padding: 9px 16px;
+				border-radius: 999px;
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				color: var(--ma-ink);
+				font-size: 13px;
+				font-weight: 600;
+				text-decoration: none;
+				transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+			}
+			.ma-pill:hover {
+				transform: translateY(-2px);
+				border-color: var(--ma-slate);
+				box-shadow: 0 6px 18px rgba(24, 32, 44, 0.08);
+				color: var(--ma-slate-dark);
+			}
+			.ma-hero-postcard {
+				position: relative;
+				background: #ffffff;
+				border-radius: 20px;
+				padding: 12px;
+				border: 1px solid var(--ma-border);
+				box-shadow: 0 24px 60px rgba(28, 38, 52, 0.14);
+			}
+			.ma-hero-postcard img {
+				width: 100%;
+				height: auto;
+				display: block;
+				border-radius: 12px;
+				cursor: zoom-in;
+			}
+			.ma-hero-postcard-bar {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 12px;
+				padding: 12px 6px 4px;
+				font-size: 13px;
+				color: var(--ma-muted);
+			}
+			.ma-hero-postcard-bar strong {
+				color: var(--ma-ink);
+			}
+
+			/* Beginnings / Timeline */
+			.ma-story-grid {
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				gap: 52px;
+				align-items: start;
+			}
+			.ma-timeline {
+				position: relative;
+				padding-left: 28px;
+				border-left: 2px solid rgba(92, 115, 138, 0.25);
+				display: flex;
+				flex-direction: column;
+				gap: 28px;
+			}
+			.ma-milestone {
+				position: relative;
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
+				border-radius: 14px;
+				padding: 20px 22px;
+				box-shadow: 0 6px 20px rgba(24, 32, 44, 0.04);
+			}
+			.ma-milestone::before {
+				content: "";
+				position: absolute;
+				left: -36px;
+				top: 24px;
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: var(--ma-accent);
+				border: 3px solid var(--ma-bg);
+				box-shadow: 0 0 0 2px rgba(184, 124, 101, 0.3);
+			}
+			.ma-milestone-year {
+				display: inline-block;
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--ma-slate);
+				margin-bottom: 6px;
+			}
+			.ma-milestone h3 {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 1.15rem;
+				margin: 0 0 6px;
+				color: var(--ma-ink);
+			}
+			.ma-milestone p {
+				margin: 0;
+				font-size: 0.95rem;
+				line-height: 1.62;
+				color: var(--ma-muted);
+			}
+
+			/* Polaroid Wedding Gallery (Placeholder) */
+			.ma-placeholder-banner {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 7px 14px;
+				border-radius: 999px;
+				background: rgba(92, 115, 138, 0.12);
+				color: var(--ma-slate-dark);
+				font-size: 12px;
+				font-weight: 600;
+				margin-top: 16px;
+			}
+			.ma-polaroid-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 28px;
+			}
+			.ma-polaroid {
+				background: #ffffff;
+				padding: 14px 14px 22px;
+				border-radius: 6px;
+				border: 1px solid rgba(30, 36, 44, 0.08);
+				box-shadow: 0 14px 34px rgba(24, 32, 44, 0.1);
+				transition: transform 0.25s ease, box-shadow 0.25s ease;
+				cursor: pointer;
+			}
+			.ma-polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+			.ma-polaroid:nth-child(even) { transform: rotate(1.1deg); }
+			.ma-polaroid:hover {
+				transform: rotate(0deg) translateY(-6px) scale(1.015);
+				box-shadow: 0 22px 46px rgba(24, 32, 44, 0.16);
+				z-index: 2;
+			}
+			.ma-polaroid-frame {
+				aspect-ratio: 4 / 3;
+				border-radius: 3px;
+				position: relative;
+				overflow: hidden;
+				background: #1b222c;
+			}
+			.ma-polaroid-frame img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+				cursor: zoom-in;
+			}
+			.ma-polaroid-caption {
+				margin-top: 14px;
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 8px;
+			}
+			.ma-polaroid-caption strong {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 1.02rem;
+				color: var(--ma-ink);
+			}
+			.ma-polaroid-caption small {
+				font-size: 12px;
+				color: var(--ma-muted);
+			}
+
+			/* Features */
+			.ma-feature-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 18px;
+			}
+			.ma-feature-card {
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
+				border-radius: 14px;
+				padding: 20px;
+				box-shadow: 0 4px 16px rgba(24, 32, 44, 0.04);
+				transition: transform 0.2s ease, border-color 0.2s ease;
+			}
+			.ma-feature-card:hover {
+				transform: translateY(-3px);
+				border-color: rgba(92, 115, 138, 0.35);
+			}
+			.ma-feature-icon {
+				width: 38px;
+				height: 38px;
+				border-radius: 10px;
+				background: rgba(92, 115, 138, 0.12);
+				color: var(--ma-slate-dark);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 18px;
+				margin-bottom: 12px;
+			}
+			.ma-feature-card h3 {
+				font-family: "Inter", sans-serif;
+				font-size: 0.98rem;
+				font-weight: 700;
+				margin: 0 0 6px;
+				color: var(--ma-ink);
+			}
+			.ma-feature-card p {
+				margin: 0;
+				font-size: 0.9rem;
+				line-height: 1.55;
+				color: var(--ma-muted);
+			}
+			.ma-store-preview {
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 18px;
+				padding: 18px;
+				box-shadow: var(--ma-shadow);
+				position: sticky;
+				top: 104px;
+			}
+			.ma-store-preview img {
+				width: 100%;
+				height: auto;
+				border-radius: 10px;
+				display: block;
+				cursor: zoom-in;
+				border: 1px solid rgba(0, 0, 0, 0.06);
+			}
+			.ma-store-preview-cap {
+				margin-top: 12px;
+				font-size: 13px;
+				color: var(--ma-muted);
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+			}
+			.ma-zoom-hint {
+				font-weight: 600;
+				color: var(--ma-slate);
+				white-space: nowrap;
+			}
+
+			/* Video Demo */
+			.ma-video-shell {
+				max-width: 920px;
+				margin: 0 auto;
+				background: #121821;
+				padding: 14px;
+				border-radius: 20px;
+				box-shadow: 0 28px 64px rgba(16, 23, 32, 0.24);
+			}
+			.ma-video-wrap {
+				position: relative;
+				width: 100%;
+				aspect-ratio: 16 / 9;
+				border-radius: 12px;
+				overflow: hidden;
+				background: #000;
+			}
+			.ma-video-wrap iframe {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				border: 0;
+			}
+
+			/* Reviews — Unique Storefront Scorecards + Filterable Guestbook Wall */
+			.ma-ratings-row {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 24px;
+				margin-bottom: 36px;
+			}
+			.ma-rating-card {
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 18px;
+				padding: 26px 28px;
+				box-shadow: var(--ma-shadow);
+				display: grid;
+				grid-template-columns: auto 1fr;
+				gap: 24px;
+				align-items: center;
+			}
+			.ma-rating-big {
+				text-align: center;
+				padding-right: 22px;
+				border-right: 1px solid var(--ma-border);
+			}
+			.ma-rating-store {
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--ma-slate);
+				margin-bottom: 6px;
+			}
+			.ma-rating-score {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 3rem;
+				font-weight: 700;
+				line-height: 1;
+				color: var(--ma-ink);
+			}
+			.ma-stars {
+				color: #e09f24;
+				font-size: 15px;
+				letter-spacing: 2px;
+				margin: 6px 0 4px;
+			}
+			.ma-rating-count {
+				font-size: 12px;
+				color: var(--ma-muted);
+			}
+			.ma-bars {
+				display: flex;
+				flex-direction: column;
+				gap: 7px;
+			}
+			.ma-bar-row {
+				display: grid;
+				grid-template-columns: 26px 1fr 34px;
+				align-items: center;
+				gap: 10px;
+				font-size: 12px;
+				color: var(--ma-muted);
+			}
+			.ma-bar-track {
+				height: 7px;
+				border-radius: 999px;
+				background: #edf1f5;
+				overflow: hidden;
+			}
+			.ma-bar-fill {
+				height: 100%;
+				border-radius: 999px;
+				background: linear-gradient(90deg, #e09f24, #f0b849);
+			}
+			.ma-filter-bar {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 10px;
+				margin-bottom: 30px;
+			}
+			.ma-filter-btn {
+				padding: 9px 18px;
+				border-radius: 999px;
+				border: 1px solid var(--ma-border);
+				background: #ffffff;
+				color: var(--ma-muted);
+				font-size: 13px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.18s ease;
+			}
+			.ma-filter-btn.active,
+			.ma-filter-btn:hover {
+				background: var(--ma-slate-dark);
+				border-color: var(--ma-slate-dark);
+				color: #ffffff;
+			}
+			.ma-review-wall {
+				columns: 3 280px;
+				column-gap: 20px;
+			}
+			.ma-review-card {
+				break-inside: avoid;
+				margin-bottom: 20px;
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 16px;
+				padding: 22px 24px;
+				box-shadow: 0 6px 22px rgba(24, 32, 44, 0.05);
+				transition: transform 0.2s ease, box-shadow 0.2s ease;
+			}
+			.ma-review-card:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 14px 32px rgba(24, 32, 44, 0.09);
+			}
+			.ma-review-card.hidden {
+				display: none;
+			}
+			.ma-review-top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 12px;
+			}
+			.ma-review-badge {
+				font-size: 11px;
+				font-weight: 700;
+				padding: 4px 10px;
+				border-radius: 999px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+			}
+			.ma-review-badge--ios {
+				background: rgba(92, 115, 138, 0.12);
+				color: var(--ma-slate-dark);
+			}
+			.ma-review-badge--android {
+				background: rgba(52, 140, 88, 0.12);
+				color: #21663d;
+			}
+			.ma-review-badge--couple {
+				background: rgba(184, 124, 101, 0.14);
+				color: #8f533e;
+			}
+			.ma-review-quote {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 1rem;
+				line-height: 1.65;
+				color: var(--ma-ink);
+				margin: 0 0 14px;
+			}
+			.ma-review-author {
+				font-size: 13px;
+				font-weight: 600;
+				color: var(--ma-muted);
+			}
+
+			/* By the Numbers */
+			.ma-stats-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 22px;
+				margin-top: 44px;
+			}
+			.ma-stat-card {
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				border-radius: 18px;
+				padding: 30px 22px;
+				text-align: center;
+				backdrop-filter: blur(8px);
+			}
+			.ma-stat-value {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+				font-weight: 700;
+				line-height: 1.1;
+				color: #f6d591;
+				margin-bottom: 10px;
+			}
+			.ma-stat-label {
+				font-size: 14px;
+				font-weight: 600;
+				color: #ffffff;
+				margin-bottom: 6px;
+			}
+			.ma-stat-note {
+				font-size: 12px;
+				color: rgba(226, 232, 240, 0.65);
+			}
+
+			/* Crate & Barrel Pitching Callout */
+			.ma-cb-block {
+				margin-top: 48px;
+				background: linear-gradient(135deg, #ffffff 0%, #f7f3ed 100%);
+				border: 1px solid var(--ma-border);
+				border-radius: 20px;
+				padding: 32px;
+				box-shadow: var(--ma-shadow);
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				gap: 36px;
+				align-items: center;
+			}
+			.ma-cb-photo {
+				margin: 0;
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 16px;
+				padding: 10px;
+				box-shadow: 0 14px 34px rgba(24, 32, 44, 0.1);
+			}
+			.ma-cb-photo img {
+				width: 100%;
+				height: auto;
+				display: block;
+				border-radius: 10px;
+				cursor: zoom-in;
+			}
+			.ma-cb-photo figcaption {
+				margin-top: 10px;
+				padding: 0 4px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+				font-size: 12.5px;
+				color: var(--ma-muted);
+			}
+
+			/* App Promo Screenshots Strip */
+			.ma-promo-block {
+				margin-top: 64px;
+			}
+			.ma-promo-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-end;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-bottom: 24px;
+			}
+			.ma-promo-strip {
+				display: flex;
+				gap: 20px;
+				overflow-x: auto;
+				padding: 8px 4px 18px;
+				scroll-snap-type: x mandatory;
+				-webkit-overflow-scrolling: touch;
+			}
+			.ma-phone-shot {
+				flex: 0 0 218px;
+				scroll-snap-align: start;
+				background: #161c24;
+				border-radius: 26px;
+				padding: 12px 10px 14px;
+				box-shadow: 0 16px 36px rgba(18, 24, 34, 0.18);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				transition: transform 0.22s ease;
+			}
+			.ma-phone-shot:hover {
+				transform: translateY(-5px);
+			}
+			.ma-phone-shot img {
+				width: 100%;
+				aspect-ratio: 9 / 16;
+				object-fit: cover;
+				object-position: top;
+				border-radius: 16px;
+				display: block;
+				cursor: zoom-in;
+				background: #000;
+			}
+			.ma-phone-cap {
+				margin-top: 10px;
+				text-align: center;
+				font-size: 12px;
+				font-weight: 600;
+				color: rgba(241, 245, 249, 0.88);
+			}
+
+			/* Web App Customization Showcase */
+			.ma-webapp-tabs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				margin-bottom: 26px;
+			}
+			.ma-webapp-tab {
+				padding: 10px 18px;
+				border-radius: 999px;
+				border: 1px solid var(--ma-border);
+				background: #ffffff;
+				color: var(--ma-muted);
+				font-size: 13px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.18s ease;
+			}
+			.ma-webapp-tab.active,
+			.ma-webapp-tab:hover {
+				background: var(--ma-slate-dark);
+				border-color: var(--ma-slate-dark);
+				color: #ffffff;
+			}
+			.ma-webapp-grid {
+				display: grid;
+				grid-template-columns: 1.25fr 0.75fr;
+				gap: 36px;
+				align-items: center;
+			}
+			.ma-browser-frame {
+				background: #1b222c;
+				border-radius: 16px;
+				padding: 10px;
+				box-shadow: 0 24px 56px rgba(18, 24, 34, 0.18);
+			}
+			.ma-browser-dots {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				padding: 2px 6px 10px;
+			}
+			.ma-browser-dots span {
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.25);
+			}
+			.ma-browser-dots small {
+				margin-left: 8px;
+				color: rgba(255, 255, 255, 0.65);
+				font-size: 11px;
+				font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			}
+			.ma-browser-frame img {
+				width: 100%;
+				height: auto;
+				display: block;
+				border-radius: 8px;
+				cursor: zoom-in;
+			}
+			.ma-webapp-panel { display: none; }
+			.ma-webapp-panel.active { display: block; }
+
+			/* Married Cards Revenue Section */
+			.ma-cards-grid {
+				display: grid;
+				grid-template-columns: 0.95fr 1.05fr;
+				gap: 44px;
+				align-items: center;
+			}
+			.ma-cards-showcase {
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 18px;
+				padding: 14px;
+				box-shadow: var(--ma-shadow);
+			}
+			.ma-cards-showcase img {
+				width: 100%;
+				height: auto;
+				border-radius: 10px;
+				display: block;
+				cursor: zoom-in;
+			}
+			.ma-cards-highlights {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+				margin-top: 22px;
+			}
+			.ma-mini-pill-card {
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
+				border-radius: 12px;
+				padding: 14px 16px;
+			}
+			.ma-mini-pill-card strong {
+				display: block;
+				font-size: 13px;
+				color: var(--ma-ink);
+				margin-bottom: 4px;
+			}
+			.ma-mini-pill-card span {
+				font-size: 12.5px;
+				line-height: 1.5;
+				color: var(--ma-muted);
+			}
+
+			/* Browsable Review Explorer Controls */
+			.ma-review-controls {
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 16px;
+				padding: 18px 20px;
+				box-shadow: 0 6px 20px rgba(24, 32, 44, 0.04);
+				margin-bottom: 24px;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.ma-review-controls-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+			.ma-filter-group {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				align-items: center;
+			}
+			.ma-review-search {
+				flex: 1 1 240px;
+				max-width: 340px;
+				padding: 9px 14px;
+				border-radius: 999px;
+				border: 1px solid var(--ma-border);
+				font-size: 13px;
+				font-family: inherit;
+				color: var(--ma-ink);
+				background: var(--ma-bg);
+				outline: none;
+			}
+			.ma-review-search:focus {
+				border-color: var(--ma-slate);
+				background: #ffffff;
+			}
+			.ma-review-status {
+				font-size: 13px;
+				color: var(--ma-muted);
+				font-weight: 500;
+			}
+			.ma-review-title {
+				font-family: "Inter", sans-serif;
+				font-size: 0.95rem;
+				font-weight: 700;
+				color: var(--ma-ink);
+				margin: 0 0 8px;
+			}
+			.ma-review-footer {
+				margin-top: 28px;
+				text-align: center;
+			}
+			.ma-load-more-btn {
+				padding: 12px 26px;
+				border-radius: 999px;
+				border: 1px solid var(--ma-slate-dark);
+				background: var(--ma-slate-dark);
+				color: #ffffff;
+				font-size: 14px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: transform 0.18s ease, background 0.18s ease;
+			}
+			.ma-load-more-btn:hover {
+				transform: translateY(-2px);
+				background: var(--ma-slate);
+				border-color: var(--ma-slate);
+			}
+			.ma-load-more-btn.hidden { display: none; }
+
+			/* Meetup Talk Feature Block inside Beginnings */
+			.ma-talk-block {
+				margin-top: 56px;
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
+				border-radius: 20px;
+				padding: 32px;
+				box-shadow: var(--ma-shadow);
+				display: grid;
+				grid-template-columns: 1.15fr 0.85fr;
+				gap: 36px;
+				align-items: center;
+			}
+			.ma-talk-video {
+				background: #121821;
+				padding: 10px;
+				border-radius: 14px;
+				box-shadow: 0 18px 40px rgba(16, 23, 32, 0.18);
+			}
+			.ma-talk-points {
+				list-style: none;
+				padding: 0;
+				margin: 16px 0 0;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+			.ma-talk-points li {
+				position: relative;
+				padding-left: 20px;
+				font-size: 0.94rem;
+				line-height: 1.55;
+				color: var(--ma-muted);
+			}
+			.ma-talk-points li::before {
+				content: "•";
+				position: absolute;
+				left: 4px;
+				color: var(--ma-accent);
+				font-weight: 700;
+			}
+
+			/* Career Impact & Article Card */
+			.ma-career-grid {
+				display: grid;
+				grid-template-columns: 1.2fr 0.8fr;
+				gap: 44px;
+				align-items: start;
+			}
+			.ma-career-steps {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+				margin-top: 24px;
+			}
+			.ma-career-step {
+				display: grid;
+				grid-template-columns: 112px 1fr;
+				gap: 14px;
+				padding: 16px 18px;
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
+				border-radius: 12px;
+				align-items: baseline;
+			}
+			.ma-career-step strong {
+				font-size: 12px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--ma-accent);
+			}
+			.ma-career-step span {
+				font-size: 0.95rem;
+				line-height: 1.55;
+				color: #3d4652;
+			}
+			.ma-article-card {
+				background: linear-gradient(180deg, #ffffff 0%, #f8f5f0 100%);
+				border: 1px solid var(--ma-border);
+				border-radius: 18px;
+				padding: 28px;
+				box-shadow: var(--ma-shadow);
+			}
+			.ma-article-card h3 {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 1.3rem;
+				margin: 8px 0 12px;
+				color: var(--ma-ink);
+			}
+			.ma-article-card p {
+				font-size: 0.95rem;
+				line-height: 1.65;
+				color: var(--ma-muted);
+				margin: 0 0 20px;
+			}
+			.ma-btn-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				padding: 11px 18px;
+				border-radius: 999px;
+				background: var(--ma-slate-dark);
+				color: #ffffff !important;
+				font-size: 13px;
+				font-weight: 600;
+				text-decoration: none;
+				transition: transform 0.18s ease, background 0.18s ease;
+			}
+			.ma-btn-link:hover {
+				transform: translateY(-2px);
+				background: var(--ma-slate);
+			}
+
+			/* Lightbox Modal */
+			.ma-lightbox {
+				position: fixed;
+				inset: 0;
+				z-index: 9999;
+				background: rgba(12, 16, 24, 0.9);
+				display: none;
+				align-items: center;
+				justify-content: center;
+				padding: 24px;
+			}
+			.ma-lightbox.open {
+				display: flex;
+			}
+			.ma-lightbox-inner {
+				max-width: 960px;
+				max-height: 90vh;
+				position: relative;
+				text-align: center;
+			}
+			.ma-lightbox-inner img {
+				max-width: 100%;
+				max-height: 82vh;
+				border-radius: 10px;
+				box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+			}
+			.ma-lightbox-caption {
+				color: #e2e8f0;
+				font-size: 14px;
+				margin-top: 12px;
+			}
+			.ma-lightbox-close {
+				position: fixed;
+				top: 20px;
+				right: 24px;
+				width: 42px;
+				height: 42px;
+				border-radius: 50%;
+				border: 1px solid rgba(255, 255, 255, 0.3);
+				background: rgba(20, 26, 36, 0.85);
+				color: #ffffff;
+				font-size: 22px;
+				line-height: 1;
+				cursor: pointer;
+			}
+
+			/* Footer */
+			.ma-footer {
+				padding: 36px 0;
+				border-top: 1px solid var(--ma-border);
+				text-align: center;
+				font-size: 13px;
+				color: var(--ma-muted);
+			}
+
+			/* Responsive breakpoints */
+			@media (max-width: 960px) {
+				.ma-hero-grid,
+				.ma-story-grid,
+				.ma-cb-block,
+				.ma-talk-block,
+				.ma-features-layout,
+				.ma-webapp-grid,
+				.ma-cards-grid,
+				.ma-career-grid {
+					grid-template-columns: 1fr;
+					gap: 32px;
+				}
+				.ma-feature-grid { grid-template-columns: repeat(2, 1fr); }
+				.ma-polaroid-grid { grid-template-columns: repeat(2, 1fr); }
+				.ma-ratings-row { grid-template-columns: 1fr; }
+				.ma-stats-grid { grid-template-columns: repeat(2, 1fr); }
+			}
+			@media (max-width: 640px) {
+				.ma-page { padding-top: 60px; }
+				.ma-section { padding: 60px 0; }
+				.ma-hero { padding: 48px 0 56px; }
+				.ma-container { width: calc(100% - 28px); }
+				.ma-feature-grid,
+				.ma-polaroid-grid { grid-template-columns: 1fr; }
+				.ma-polaroid:nth-child(odd),
+				.ma-polaroid:nth-child(even) { transform: none; }
+				.ma-rating-card {
+					grid-template-columns: 1fr;
+					text-align: center;
+				}
+				.ma-rating-big {
+					padding-right: 0;
+					padding-bottom: 16px;
+					border-right: 0;
+					border-bottom: 1px solid var(--ma-border);
+				}
+				.ma-stats-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+				.ma-stat-card { padding: 22px 14px; }
+				.ma-cb-block,
+				.ma-talk-block { padding: 20px; }
+				.ma-cards-highlights { grid-template-columns: 1fr; }
+				.ma-career-step { grid-template-columns: 1fr; gap: 4px; }
+			}
+		</style>
+	</head>
+	<body class="header-page wsite-page-married-app full-width-body-off header-overlay-on alt-nav-on wsite-theme-light">
+		<div class="wrapper">
+			<div class="birdseye-header">
+				<div class="nav-wrap">
+					<div class="container">
+						<div class="logo">
+							<span class="wsite-logo">
+								<a href="index.html">
+									<img src="uploads/1-5-9-3-15933276-letterpress-logo.png" alt="Jared Alexander" />
+								</a>
+							</span>
+						</div>
+						<div class="nav desktop-nav">
+							<ul class="wsite-menu-default">
+								<li id="pg402212399507382450" class="wsite-menu-item-wrap">
+									<a href="index.html" class="wsite-menu-item">Home</a>
+								</li>
+								<li id="active" class="wsite-menu-item-wrap">
+									<a class="wsite-menu-item">Passions</a>
+									<div class="wsite-menu-wrap" style="display:none">
+										<ul class="wsite-menu">
+											<li class="wsite-menu-subitem-wrap">
+												<a href="basketball.html" class="wsite-menu-subitem">
+													<span class="wsite-menu-title">Basketball</span>
+												</a>
+											</li>
+											<li class="wsite-menu-subitem-wrap wsite-nav-current">
+												<a href="married-app.html" class="wsite-menu-subitem">
+													<span class="wsite-menu-title">My First App Store Journey</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</li>
+								<li id="pg561211921528951075" class="wsite-menu-item-wrap">
+									<a href="contact-me.html" class="wsite-menu-item">Contact Me</a>
+								</li>
+							</ul>
+						</div>
+						<a class="hamburger" aria-label="Menu" href="#"><span></span></a>
+					</div>
+				</div>
+			</div>
+
+			<main class="ma-page">
+				<!-- HERO -->
+				<header class="ma-hero">
+					<div class="ma-container">
+						<div class="ma-hero-grid">
+							<div>
+								<div class="ma-hero-title-row">
+									<img class="ma-app-icon" src="uploads/1-5-9-3-15933276-married_orig.png" alt="The Married App Icon" />
+									<h1 class="ma-h1">The Married App</h1>
+								</div>
+								<p class="ma-lead">
+									What started as a custom mobile app my wife Rose and I built for our own Cinco de Mayo wedding at UVA in 2012 grew into a cross-platform iOS &amp; Android product that supported over 800 happy couples.
+								</p>
+							</div>
+							<figure class="ma-hero-postcard" style="margin: 0;">
+								<img
+									src="personal/married-app/married_postcard_front.jpg"
+									alt="The Married App promo postcard featuring Jared and Rose under a purple umbrella with live wedding photo sharing on iPhone"
+									data-lightbox="personal/married-app/married_postcard_front.jpg"
+									data-caption="Original Married App promotional postcard — featuring our own May 5, 2012 wedding at UVA"
+								/>
+							</figure>
+						</div>
+					</div>
+				</header>
+
+				<!-- 1. BEGINNINGS / HISTORY -->
+				<section class="ma-section" id="beginnings">
+					<div class="ma-container">
+						<div class="ma-story-grid">
+							<div>
+								<div class="ma-eyebrow">01 · The Beginning</div>
+								<h2 class="ma-h2">Built for One Wedding — Shared with 800+ More</h2>
+								<p class="ma-p">
+									The spark went all the way back to 2007 when Steve Jobs unveiled the first iPhone. I was working as a government contractor at the time with no real path to learn mobile development, so I enrolled at George Washington University for my Master's in Computer Science and took a Mobile Development class — my gateway into building apps.
+								</p>
+								<p class="ma-p">
+									Then in 2010, I got engaged to my now-wife, Rose. Traditional wedding websites felt static and one-way; we wanted something genuinely interactive that brought fun, convenience, and more memories to our guests — real-time photo sharing, a digital guestbook, and live song requests. Nothing out there did it all in one place, so we teamed up: I ran Tech and Rose ran Product (a match made in nerd heaven).
+								</p>
+								<p class="ma-p">
+									I poured nights and weekends outside my day job into building toward one immovable launch date: our Cinco de Mayo wedding at UVA on May 5, 2012. After a few nerve-wracking App Store submissions — and even getting rejected along the way — the app was finally approved just five days shy of our wedding. When we got back to our hotel room that night, we already had over 400 guest photos waiting for us instead of waiting a month for photographer proofs. That moment convinced us to open it up to other couples on both iOS and Android under Tysons Apps LLC.
+								</p>
+							</div>
+							<div class="ma-timeline" aria-label="App history timeline">
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">2007 – 2010</span>
+									<h3>The iPhone Spark &amp; Engagement</h3>
+									<p>Took Mobile Development at GW while getting my MS in CS, then got engaged to Rose and dreamed up an interactive app for our own wedding.</p>
+								</div>
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">April 30, 2012</span>
+									<h3>Approved 5 Days Before &ldquo;I Do&rdquo;</h3>
+									<p>After surviving Apple App Store rejections and late-night iterations, The Married App went live just five days before our wedding.</p>
+								</div>
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">May 5, 2012</span>
+									<h3>Wedding #1 at UVA · 400+ Photos Night One</h3>
+									<p>Our Cinco de Mayo wedding became our live production testbed — guests loved the live photo stream, song requests, and having helpful day-of wedding info right in their pocket.</p>
+								</div>
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">2013 &amp; Beyond</span>
+									<h3>MoDevDC Premiere, Android &amp; 800+ Couples</h3>
+									<p>Demoed the app live at MoDevDC in Washington, DC, launched on Android, and went on to support over 800 happy couples.</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Grassroots Hustle: Pitching Live at Crate & Barrel -->
+						<div class="ma-cb-block">
+							<div>
+								<div class="ma-eyebrow">Grassroots Growth · In-Person Events</div>
+								<h3 class="ma-h3">Pitching Engaged Couples Live at Crate &amp; Barrel</h3>
+								<p class="ma-p">
+									Building the app was only half the battle — getting engaged couples to trust a brand-new indie wedding app meant meeting them where they were already planning their big day.
+								</p>
+								<p class="ma-p" style="margin-bottom: 0;">
+									In the early days, Rose and I set up at Crate &amp; Barrel wedding registry events to pitch The Married App live to prospective couples. Handing them a phone, walking them through our own wedding album, and hearing their immediate reactions gave us our first wave of adopters and priceless product feedback.
+								</p>
+							</div>
+							<figure class="ma-cb-photo">
+								<img
+									src="personal/married-app/crate-and-barrel-booth.jpg"
+									alt="Jared and Rose pitching The Married App live at a Crate and Barrel wedding registry event"
+									data-lightbox="personal/married-app/crate-and-barrel-booth.jpg"
+									data-caption="Rose &amp; Jared at our Crate &amp; Barrel wedding registry booth — complete with live demo display, iPad, and promo cards"
+								/>
+								<figcaption>
+									<span>Rose &amp; Jared at our Crate &amp; Barrel booth</span>
+									<span class="ma-zoom-hint">Click to zoom</span>
+								</figcaption>
+							</figure>
+						</div>
+					</div>
+				</section>
+
+				<!-- 2. OUR WEDDING PHOTO GALLERY -->
+				<section class="ma-section ma-section--alt" id="wedding-gallery">
+					<div class="ma-container">
+						<div class="ma-section-head ma-section-head--center">
+							<div class="ma-eyebrow">02 · Wedding #1 · May 5, 2012</div>
+							<h2 class="ma-h2">Captured Through the App at Our Own Wedding</h2>
+							<p class="ma-lead">
+								Our Cinco de Mayo wedding at UVA was the very first to run on The Married App — by the time we got back to our hotel that night, over 400 candid guest photos were already waiting for us.
+							</p>
+						</div>
+
+						<div class="ma-polaroid-grid">
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/01-ceremony.jpg"
+										alt="Rose and Jared exchanging vows at the ceremony"
+										data-lightbox="personal/married-app/wedding/01-ceremony.jpg"
+										data-caption="The Ceremony — captured live by a guest from the pews (May 5, 2012)"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>The Ceremony</strong>
+								</div>
+							</article>
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/02-first-dance.jpg"
+										alt="Rose and Jared sharing their first dance at the reception"
+										style="object-position: center 28%;"
+										data-lightbox="personal/married-app/wedding/02-first-dance.jpg"
+										data-caption="First Dance — uploaded straight to the live reception album"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>First Dance</strong>
+								</div>
+							</article>
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/03-wedding-party.jpg"
+										alt="The bridesmaids standing at the ceremony"
+										style="object-position: center 20%;"
+										data-lightbox="personal/married-app/wedding/03-wedding-party.jpg"
+										data-caption="Wedding Party — bridesmaids lined up during the ceremony"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>Wedding Party</strong>
+								</div>
+							</article>
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/04-friends-family.jpg"
+										alt="Rose smiling with a friend during wedding weekend"
+										style="object-position: center 25%;"
+										data-lightbox="personal/married-app/wedding/04-friends-family.jpg"
+										data-caption="Friends &amp; Family — candid wedding weekend memories"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>Friends &amp; Family</strong>
+								</div>
+							</article>
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/05-reception.jpg"
+										alt="Bride and Groom chair signs from behind at the reception"
+										data-lightbox="personal/married-app/wedding/05-reception.jpg"
+										data-caption="The Reception — Bride &amp; Groom taking in the night"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>The Reception</strong>
+								</div>
+							</article>
+							<article class="ma-polaroid">
+								<div class="ma-polaroid-frame">
+									<img
+										src="personal/married-app/wedding/06-cake-cutting.jpg"
+										alt="Rose and Jared cutting and sharing the wedding cake"
+										style="object-position: center 24%;"
+										data-lightbox="personal/married-app/wedding/06-cake-cutting.jpg"
+										data-caption="Cake Cutting — sharing the first bite beside the cupcake tower"
+									/>
+								</div>
+								<div class="ma-polaroid-caption">
+									<strong>Cake Cutting</strong>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<!-- 3. FEATURES -->
+				<section class="ma-section" id="features">
+					<div class="ma-container">
+						<div class="ma-section-head">
+							<div class="ma-eyebrow">03 · Product &amp; Craft</div>
+							<h2 class="ma-h2">Features Built for Real Wedding Weekends</h2>
+							<p class="ma-lead">
+								Couples personalized their wedding with custom colors, photos, and a private passcode. Guests got everything they needed in one native iOS &amp; Android app.
+							</p>
+						</div>
+
+						<div class="ma-feature-grid">
+							<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#128247;</div>
+									<h3>Live Shared Photo Albums</h3>
+									<p>Guests entered their name once; every photo was tagged with their name and automatically bucketed by event (ceremony, reception, and more) in real time.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#128225;</div>
+									<h3>Offline-First Photo Queue</h3>
+									<p>Spotty reception at a vineyard or barn? Photos queued locally and uploaded automatically once back on cell service or Wi-Fi.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#127902;</div>
+									<h3>Built-In 4-Shot Photo Booth</h3>
+									<p>Snapped four consecutive shots (color or black &amp; white), stitched them into a keepsake strip stamped with the event name, and posted it straight to the live album.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#127925;</div>
+									<h3>Live DJ Song Requests</h3>
+									<p>Requests flowed straight to a real-time web dashboard on the DJ's laptop so they could do live shout-outs and keep the dance floor packed.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#128205;</div>
+									<h3>Schedule, Menus &amp; Directions</h3>
+									<p>Ceremony times, dinner menus, hotel blocks, local attractions, turn-by-turn venue directions, and one-tap local cab calling.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#10024;</div>
+									<h3>Virtual Sparkler Send-Off</h3>
+									<p>Used the phone's LED flash to create a glowing virtual sparkler so guests could light up the couple's exit safely anywhere.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#128214;</div>
+									<h3>Digital Guestbook</h3>
+									<p>Let guests sign warm notes and well-wishes for the couple right inside the app, preserved alongside their photos.</p>
+								</div>
+								<div class="ma-feature-card">
+									<div class="ma-feature-icon" aria-hidden="true">&#128101;</div>
+									<h3>Wedding Party Bios</h3>
+									<p>Introduced the bridal party, family members, and key people with photos and bios so guests felt right at home.</p>
+								</div>
+						</div>
+
+						<!-- App Promo Screenshots Showcase -->
+						<div class="ma-promo-block">
+							<div class="ma-promo-head">
+								<div>
+									<div class="ma-eyebrow">Original App Store &amp; Google Play Screens</div>
+									<h3 class="ma-h3" style="margin-bottom: 0;">Inside The Married App</h3>
+								</div>
+								<span class="ma-zoom-hint">Scroll &amp; click any screen to zoom</span>
+							</div>
+							<div class="ma-promo-strip" aria-label="App promo screenshots gallery">
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-07.jpg" alt="Married App cross-platform promo screen" data-lightbox="personal/married-app/promo/promo-07.jpg" data-caption="Cross-platform promo — Your app for you &amp; your wedding guests" />
+									<figcaption class="ma-phone-cap">iOS &amp; Android Promo</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-02.jpg" alt="Custom couple loading splash screen" data-lightbox="personal/married-app/promo/promo-02.jpg" data-caption="Custom couple loading splash screen after entering wedding passcode" />
+									<figcaption class="ma-phone-cap">Custom Splash Screen</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-06.jpg" alt="Personalized welcome screen with ribbon theme and video message" data-lightbox="personal/married-app/promo/promo-06.jpg" data-caption="Welcome screen with custom colors, ribbon, photo &amp; Video Message" />
+									<figcaption class="ma-phone-cap">Welcome &amp; Video</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-03.jpg" alt="Slide-out app navigation menu" data-lightbox="personal/married-app/promo/promo-03.jpg" data-caption="Slide-out menu uniting Camera, Live Photos, Photo Booth, Events &amp; more" />
+									<figcaption class="ma-phone-cap">All-in-One Menu</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-08.jpg" alt="Live Ceremony photo tagged with guest name and timestamp" data-lightbox="personal/married-app/promo/promo-08.jpg" data-caption="Live Ceremony photo stream — automatically tagged with guest name &amp; time" />
+									<figcaption class="ma-phone-cap">Live Shared Photos</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-05.jpg" alt="Built-in 4-shot Photo Booth with keepsake strips" data-lightbox="personal/married-app/promo/promo-05.jpg" data-caption="Built-in 4-shot Photo Booth — stitched B&amp;W or color strips stamped with the wedding date" />
+									<figcaption class="ma-phone-cap">4-Shot Photo Booth</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-01.jpg" alt="Live reception song request screen" data-lightbox="personal/married-app/promo/promo-01.jpg" data-caption="Live Song Requests sent straight to the DJ's real-time dashboard" />
+									<figcaption class="ma-phone-cap">DJ Song Requests</figcaption>
+								</figure>
+								<figure class="ma-phone-shot">
+									<img src="personal/married-app/promo/promo-04.jpg" alt="Ceremony details, map directions, and shuttle info" data-lightbox="personal/married-app/promo/promo-04.jpg" data-caption="Venue details, one-tap directions, phone, website, dress code &amp; shuttle info" />
+									<figcaption class="ma-phone-cap">Events &amp; Directions</figcaption>
+								</figure>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 4. VIDEO DEMO -->
+				<section class="ma-section ma-section--alt" id="demo">
+					<div class="ma-container">
+						<div class="ma-section-head ma-section-head--center">
+							<div class="ma-eyebrow">04 · In Action</div>
+							<h2 class="ma-h2">Watch the App Demo</h2>
+							<p class="ma-lead">
+								A walkthrough of The Married App experience.
+							</p>
+						</div>
+
+						<div class="ma-video-shell">
+							<div class="ma-video-wrap">
+								<iframe
+									src="https://www.youtube.com/embed/FYIyavk-oAI"
+									title="The Married App Video Demo"
+									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+									referrerpolicy="strict-origin-when-cross-origin"
+									allowfullscreen
+								></iframe>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 5. MODVEVDC MEETUP TALK -->
+				<section class="ma-section" id="modevdc">
+					<div class="ma-container">
+						<div class="ma-talk-block" style="margin-top: 0;">
+							<div class="ma-talk-video">
+								<div class="ma-video-wrap">
+									<iframe
+										src="https://www.youtube.com/embed/r7bv-0qtG34"
+										title="The Married App Premieres at MoDevDC!"
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+										referrerpolicy="strict-origin-when-cross-origin"
+										allowfullscreen
+									></iframe>
+								</div>
+							</div>
+							<div>
+								<div class="ma-eyebrow">05 · Meetup Talk · MoDevDC · March 2013</div>
+								<h2 class="ma-h2" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">The Married App Premieres at MoDevDC</h2>
+								<p class="ma-p" style="margin-bottom: 10px;">
+									Early in our indie journey, I pitched and live-demoed The Married App to the Washington, DC mobile developer community at MoDevDC — complete with a custom wedding Rose set up for the audience to log into on the spot.
+								</p>
+								<ul class="ma-talk-points">
+									<li>Shared the origin story from our May 5, 2012 wedding at UVA and why we built an interactive alternative to static wedding websites.</li>
+									<li>Walked through a live demo of the app's core guest experience and custom couple branding.</li>
+									<li>Engaged with the DC mobile developer community during Q&amp;A on product direction and indie app lessons.</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 6. COUPLE CUSTOMIZATION WEB APP -->
+				<section class="ma-section ma-section--alt" id="webapp">
+					<div class="ma-container">
+						<div class="ma-section-head">
+							<div class="ma-eyebrow">06 · Self-Serve Platform</div>
+							<h2 class="ma-h2">The Web App Couples Used to Build Their Wedding</h2>
+							<p class="ma-lead">
+								Behind the native iOS &amp; Android apps was a custom web portal where every couple designed, configured, and published their own wedding experience in minutes — no coding required.
+							</p>
+						</div>
+
+						<div class="ma-webapp-tabs" role="tablist" aria-label="Web app screens">
+							<button class="ma-webapp-tab active" type="button" data-webapp-tab="onboarding">1. Onboarding Flow</button>
+							<button class="ma-webapp-tab" type="button" data-webapp-tab="dashboard">2. Dashboard &amp; Passcodes</button>
+							<button class="ma-webapp-tab" type="button" data-webapp-tab="branding">3. Colors, Photos &amp; Welcome</button>
+						</div>
+
+						<div class="ma-webapp-panel active" data-webapp-panel="onboarding">
+							<div class="ma-webapp-grid">
+								<div class="ma-browser-frame">
+									<div class="ma-browser-dots"><span></span><span></span><span></span><small>setup.themarriedapp.com · Get Started</small></div>
+									<img src="personal/married-app/web-setup-1.png" alt="The Married App web setup onboarding screen" data-lightbox="personal/married-app/web-setup-1.png" data-caption="Couple Web App — 3-step onboarding with Facebook &amp; email login" />
+								</div>
+								<div>
+									<h3 class="ma-h3">Three Steps from Sign-Up to Wedding Day</h3>
+									<p class="ma-p">
+										Couples signed in with Facebook or email to spin up their private wedding space, share their passcode with guests, and watch live photos roll in across both mobile and a real-time web slideshow.
+									</p>
+									<ul class="ma-talk-points">
+										<li>Instant wedding provisioning — zero manual app submissions per couple.</li>
+										<li>Live web photo gallery so couples could browse, order prints, and reminisce right after the reception.</li>
+										<li>Built-in slideshow mode for projecting guest photos live on a venue TV or projector.</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<div class="ma-webapp-panel" data-webapp-panel="dashboard">
+							<div class="ma-webapp-grid">
+								<div class="ma-browser-frame">
+									<div class="ma-browser-dots"><span></span><span></span><span></span><small>setup.themarriedapp.com · Wedding Setup</small></div>
+									<img src="personal/married-app/web-setup-2.png" alt="The Married App couple dashboard with passcodes and sidebar modules" data-lightbox="personal/married-app/web-setup-2.png" data-caption="Couple Web App — Modular sidebar, guest passcode, and admin photo-moderation passcode" />
+								</div>
+								<div>
+									<h3 class="ma-h3">Every Detail Configurable — Plus Admin Controls</h3>
+									<p class="ma-p">
+										The left-hand builder let couples toggle and populate 13 distinct modules — from Events, Hotels, and Wedding Party bios to Menus, Song Requests, Sparkler, and local Cabs.
+									</p>
+									<ul class="ma-talk-points">
+										<li><strong>Guest Passcode:</strong> Kept every wedding private to invited friends and family.</li>
+										<li><strong>Admin Passcode:</strong> Gave trusted wedding party members the power to hide unwanted photos right from the app.</li>
+										<li><strong>Built-In Guest Promotion:</strong> Offered Married Cards ordering, free printable PDF inserts, and drafted social/email templates.</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<div class="ma-webapp-panel" data-webapp-panel="branding">
+							<div class="ma-webapp-grid">
+								<div class="ma-browser-frame">
+									<div class="ma-browser-dots"><span></span><span></span><span></span><small>setup.themarriedapp.com · Welcome &amp; Theme</small></div>
+									<img src="personal/married-app/web-setup-3.png" alt="The Married App custom color picker, photos, and welcome message editor" data-lightbox="personal/married-app/web-setup-3.png" data-caption="Couple Web App — Custom background &amp; ribbon colors, photos, welcome note, and YouTube video message" />
+								</div>
+								<div>
+									<h3 class="ma-h3">Make the App Truly Theirs</h3>
+									<p class="ma-p">
+										Once guests entered the couple's passcode, the entire app dynamically skinned itself using the couple's choices from this screen — making a single App Store binary feel like a bespoke wedding app.
+									</p>
+									<ul class="ma-talk-points">
+										<li>Custom app background color and ribbon accent color pickers.</li>
+										<li>Portrait loading splash photo and landscape welcome banner photo.</li>
+										<li>Personalized welcome note plus an embedded YouTube video message for guests.</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 7. MARRIED CARDS (MONETIZATION) -->
+				<section class="ma-section" id="married-cards">
+					<div class="ma-container">
+						<div class="ma-cards-grid">
+							<div>
+								<div class="ma-eyebrow">07 · Business Model</div>
+								<h2 class="ma-h2">Married Cards &amp; AdSense: Revenue Behind a Free App</h2>
+								<p class="ma-p">
+									We eventually made The Married App completely free to use so any couple could set up their wedding and invite guests without friction. That unlocked much faster adoption — while two lightweight revenue streams helped cover hosting and sustain the product.
+								</p>
+								<p class="ma-p">
+									First, couples kept asking how to make sure their guests actually knew about the app, so we launched Married Cards — custom-printed, double-sided cards featuring the couple's photo on the front and their unique passcode, QR code, and 3-step download instructions on the back. Second, we integrated Google AdSense into the couple wedding-creation web portal, turning setup and photo-browsing traffic into passive web advertising revenue while keeping the mobile app completely ad-free for wedding guests.
+								</p>
+								<div class="ma-cards-highlights">
+									<div class="ma-mini-pill-card">
+										<strong>250 Custom Printed Cards</strong>
+										<span>Bundled with free US shipping at $24.99–$29.99, personalized with each couple's photo and passcode.</span>
+									</div>
+									<div class="ma-mini-pill-card">
+										<strong>Built for Wedding Paper</strong>
+										<span>Sized to tuck straight into Save the Dates, invitations, or ceremony programs on the big day.</span>
+									</div>
+									<div class="ma-mini-pill-card">
+										<strong>Instant QR Onboarding</strong>
+										<span>Guests scanned the card, downloaded Married on iOS or Android, and entered the passcode in seconds.</span>
+									</div>
+									<div class="ma-mini-pill-card">
+										<strong>Google AdSense on the Web Portal</strong>
+										<span>Generated passive ad revenue on the couple setup site without ever putting ads inside the guest mobile app.</span>
+									</div>
+								</div>
+							</div>
+							<figure class="ma-cards-showcase">
+								<img
+									src="personal/married-app/web-cards.png"
+									alt="Original Married Cards ordering page showing custom front and back wedding app cards with QR code and passcode"
+									data-lightbox="personal/married-app/web-cards.png"
+									data-caption="Original Married Cards page on TheMarriedApp.com — 250 custom cards with QR code &amp; passcode"
+								/>
+								<figcaption class="ma-store-preview-cap">
+									<span>Original Married Cards Storefront Page</span>
+									<span class="ma-zoom-hint">Click to zoom</span>
+								</figcaption>
+							</figure>
+						</div>
+					</div>
+				</section>
+
+				<!-- 8. REVIEWS (SCORECARDS + INTERACTIVE BROWSABLE ARCHIVE OF ALL 293 REVIEWS) -->
+				<section class="ma-section ma-section--alt" id="reviews">
+					<div class="ma-container">
+						<div class="ma-section-head ma-section-head--center">
+							<div class="ma-eyebrow">08 · App Store &amp; Google Play Archive</div>
+							<h2 class="ma-h2">Browse All 293 Real Reviews</h2>
+							<p class="ma-lead">
+								Every archived review from the original Apple App Store and Google Play listings (2012–2014) — filter by platform, star rating, or search by keyword.
+							</p>
+						</div>
+
+						<div class="ma-ratings-row">
+							<div class="ma-rating-card">
+								<div class="ma-rating-big">
+									<div class="ma-rating-store">Apple App Store</div>
+									<div class="ma-rating-score">4.7</div>
+									<div class="ma-stars" aria-label="4.7 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+									<div class="ma-rating-count">156 Written Reviews · iOS</div>
+								</div>
+								<div class="ma-bars" aria-label="iOS exact review rating distribution">
+									<div class="ma-bar-row"><span>5 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 86%;"></div></div><span>134</span></div>
+									<div class="ma-bar-row"><span>4 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 7%;"></div></div><span>11</span></div>
+									<div class="ma-bar-row"><span>3 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 1.5%;"></div></div><span>2</span></div>
+									<div class="ma-bar-row"><span>2 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 1.5%;"></div></div><span>2</span></div>
+									<div class="ma-bar-row"><span>1 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 4.5%;"></div></div><span>7</span></div>
+								</div>
+							</div>
+
+							<div class="ma-rating-card">
+								<div class="ma-rating-big">
+									<div class="ma-rating-store">Google Play</div>
+									<div class="ma-rating-score">4.5</div>
+									<div class="ma-stars" aria-label="4.5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+									<div class="ma-rating-count">137 Written Reviews · Android</div>
+								</div>
+								<div class="ma-bars" aria-label="Google Play exact review rating distribution">
+									<div class="ma-bar-row"><span>5 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 72%;"></div></div><span>98</span></div>
+									<div class="ma-bar-row"><span>4 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 18%;"></div></div><span>24</span></div>
+									<div class="ma-bar-row"><span>3 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 3%;"></div></div><span>4</span></div>
+									<div class="ma-bar-row"><span>2 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 3%;"></div></div><span>4</span></div>
+									<div class="ma-bar-row"><span>1 ★</span><div class="ma-bar-track"><div class="ma-bar-fill" style="width: 5%;"></div></div><span>7</span></div>
+								</div>
+							</div>
+						</div>
+
+						<div class="ma-review-controls">
+							<div class="ma-review-controls-row">
+								<div class="ma-filter-group" role="tablist" aria-label="Filter reviews by platform">
+									<button class="ma-filter-btn active" type="button" data-platform="all">All (293)</button>
+									<button class="ma-filter-btn" type="button" data-platform="ios">App Store (156)</button>
+									<button class="ma-filter-btn" type="button" data-platform="android">Google Play (137)</button>
+								</div>
+								<input
+									type="search"
+									id="ma-review-search"
+									class="ma-review-search"
+									placeholder="Search reviews (e.g. photo booth, DJ, support)..."
+									aria-label="Search reviews"
+								/>
+							</div>
+							<div class="ma-review-controls-row">
+								<div class="ma-filter-group" role="tablist" aria-label="Filter reviews by star rating">
+									<button class="ma-filter-btn active" type="button" data-rating="all">Any Rating</button>
+									<button class="ma-filter-btn" type="button" data-rating="5">5 ★</button>
+									<button class="ma-filter-btn" type="button" data-rating="4">4 ★</button>
+									<button class="ma-filter-btn" type="button" data-rating="low">1–3 ★</button>
+								</div>
+								<div class="ma-review-status" id="ma-review-status">Loading reviews...</div>
+							</div>
+						</div>
+
+						<div class="ma-review-wall" id="ma-review-wall"></div>
+
+						<div class="ma-review-footer">
+							<button class="ma-load-more-btn" id="ma-load-more" type="button">Load More Reviews</button>
+						</div>
+					</div>
+				</section>
+
+				<!-- 9. BY THE NUMBERS -->
+				<section class="ma-section ma-section--dark" id="numbers">
+					<div class="ma-container">
+						<div class="ma-section-head ma-section-head--center">
+							<div class="ma-eyebrow">09 · By the Numbers</div>
+							<h2 class="ma-h2">From One Wedding to 100K+ Memories</h2>
+							<p class="ma-lead">
+								Real lifetime milestones from The Married App across iOS and Android (2012–2014).
+							</p>
+						</div>
+
+						<div class="ma-stats-grid">
+							<div class="ma-stat-card">
+								<div class="ma-stat-value" data-count="800" data-suffix="+">800+</div>
+								<div class="ma-stat-label">Weddings Powered</div>
+								<div class="ma-stat-note">Happy couples across iOS &amp; Android</div>
+							</div>
+							<div class="ma-stat-card">
+								<div class="ma-stat-value" data-count="50144" data-suffix="">50,144</div>
+								<div class="ma-stat-label">App Downloads</div>
+								<div class="ma-stat-note">34,290 iOS · 15,854 Android</div>
+							</div>
+							<div class="ma-stat-card">
+								<div class="ma-stat-value" data-count="123384" data-suffix="">123,384</div>
+								<div class="ma-stat-label">Photos Taken</div>
+								<div class="ma-stat-note">Candid wedding moments captured in-app</div>
+							</div>
+							<div class="ma-stat-card">
+								<div class="ma-stat-value">4.6 ★</div>
+								<div class="ma-stat-label">Avg. Review Rating</div>
+								<div class="ma-stat-note">293 written reviews on iOS &amp; Google Play</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div><!-- /.wrapper -->
+
+		<!-- Lightbox Modal for Storefront & Future Wedding Photos -->
+		<div class="ma-lightbox" id="ma-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+			<button class="ma-lightbox-close" id="ma-lightbox-close" type="button" aria-label="Close preview">&times;</button>
+			<div class="ma-lightbox-inner">
+				<img id="ma-lightbox-img" src="" alt="" />
+				<div class="ma-lightbox-caption" id="ma-lightbox-caption"></div>
+			</div>
+		</div>
+
+		<div id="navMobile" class="nav mobile-nav">
+			<a class="hamburger" aria-label="Menu" href="#"><span></span></a>
+			<ul class="wsite-menu-default">
+				<li id="pg402212399507382450" class="wsite-menu-item-wrap">
+					<a href="index.html" class="wsite-menu-item">Home</a>
+				</li>
+				<li id="active" class="wsite-menu-item-wrap">
+					<a class="wsite-menu-item">Passions</a>
+					<div class="wsite-menu-wrap" style="display:none">
+						<ul class="wsite-menu">
+							<li class="wsite-menu-subitem-wrap">
+								<a href="basketball.html" class="wsite-menu-subitem">
+									<span class="wsite-menu-title">Basketball</span>
+								</a>
+							</li>
+							<li class="wsite-menu-subitem-wrap wsite-nav-current">
+								<a href="married-app.html" class="wsite-menu-subitem">
+									<span class="wsite-menu-title">My First App Store Journey</span>
+								</a>
+							</li>
+						</ul>
+					</div>
+				</li>
+				<li id="pg561211921528951075" class="wsite-menu-item-wrap">
+					<a href="contact-me.html" class="wsite-menu-item">Contact Me</a>
+				</li>
+			</ul>
+		</div>
+
+		<script src="personal/married-app/reviews-data.js"></script>
+		<script>
+			(function () {
+				// 1. Web App Showcase Tabs
+				var webTabs = document.querySelectorAll('[data-webapp-tab]');
+				var webPanels = document.querySelectorAll('[data-webapp-panel]');
+				webTabs.forEach(function (tab) {
+					tab.addEventListener('click', function () {
+						var key = tab.getAttribute('data-webapp-tab');
+						webTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+						webPanels.forEach(function (p) {
+							p.classList.toggle('active', p.getAttribute('data-webapp-panel') === key);
+						});
+					});
+				});
+
+				// 2. Browsable Review Archive (all 293 iOS & Android reviews)
+				var allReviews = Array.isArray(window.MARRIED_APP_REVIEWS) ? window.MARRIED_APP_REVIEWS : [];
+				var wall = document.getElementById('ma-review-wall');
+				var statusEl = document.getElementById('ma-review-status');
+				var loadMoreBtn = document.getElementById('ma-load-more');
+				var searchInput = document.getElementById('ma-review-search');
+				var platformBtns = document.querySelectorAll('[data-platform]');
+				var ratingBtns = document.querySelectorAll('[data-rating]');
+
+				var state = { platform: 'all', rating: 'all', query: '', visible: 12 };
+
+				function escapeHtml(str) {
+					return String(str || '')
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/"/g, '&quot;');
+				}
+
+				function renderStars(n) {
+					var s = '';
+					for (var i = 0; i < 5; i++) s += i < n ? '&#9733;' : '&#9734;';
+					return s;
+				}
+
+				function getFiltered() {
+					var q = state.query.trim().toLowerCase();
+					var list = allReviews.filter(function (rev) {
+						if (state.platform !== 'all' && rev.p !== state.platform) return false;
+						if (state.rating === '5' && rev.r !== 5) return false;
+						if (state.rating === '4' && rev.r !== 4) return false;
+						if (state.rating === 'low' && rev.r > 3) return false;
+						if (q) {
+							var hay = ((rev.t || '') + ' ' + (rev.b || '') + ' ' + (rev.u || '')).toLowerCase();
+							if (hay.indexOf(q) === -1) return false;
+						}
+						return true;
+					});
+					if (state.rating === 'all') {
+						list.sort(function (a, b) { return b.r - a.r; });
+					}
+					return list;
+				}
+
+				function renderReviews() {
+					if (!wall) return;
+					var filtered = getFiltered();
+					var slice = filtered.slice(0, state.visible);
+					if (!slice.length) {
+						wall.innerHTML = '<p class="ma-p" style="column-span:all;text-align:center;">No reviews match that filter. Try clearing your search.</p>';
+					} else {
+						wall.innerHTML = slice.map(function (rev) {
+							var isIos = rev.p === 'ios';
+							var badgeCls = isIos ? 'ma-review-badge--ios' : 'ma-review-badge--android';
+							var badgeTxt = isIos ? 'App Store' : 'Google Play';
+							var titleHtml = rev.t ? '<div class="ma-review-title">' + escapeHtml(rev.t) + '</div>' : '';
+							var bodyHtml = rev.b ? '<p class="ma-review-quote">&ldquo;' + escapeHtml(rev.b) + '&rdquo;</p>' : '';
+							var meta = '— ' + escapeHtml(rev.u) + (rev.d ? ' · ' + escapeHtml(rev.d) : '');
+							return (
+								'<article class="ma-review-card">' +
+									'<div class="ma-review-top">' +
+										'<span class="ma-stars" aria-label="' + rev.r + ' out of 5 stars">' + renderStars(rev.r) + '</span>' +
+										'<span class="ma-review-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+									'</div>' +
+									titleHtml +
+									bodyHtml +
+									'<div class="ma-review-author">' + meta + '</div>' +
+								'</article>'
+							);
+						}).join('');
+					}
+					if (statusEl) {
+						statusEl.textContent = 'Showing ' + slice.length + ' of ' + filtered.length + ' reviews';
+					}
+					if (loadMoreBtn) {
+						var remaining = filtered.length - slice.length;
+						loadMoreBtn.classList.toggle('hidden', remaining <= 0);
+						if (remaining > 0) {
+							loadMoreBtn.textContent = 'Load More Reviews (' + remaining + ' remaining)';
+						}
+					}
+				}
+
+				platformBtns.forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						state.platform = btn.getAttribute('data-platform');
+						state.visible = 12;
+						platformBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+						renderReviews();
+					});
+				});
+
+				ratingBtns.forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						state.rating = btn.getAttribute('data-rating');
+						state.visible = 12;
+						ratingBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+						renderReviews();
+					});
+				});
+
+				if (searchInput) {
+					searchInput.addEventListener('input', function () {
+						state.query = searchInput.value;
+						state.visible = 12;
+						renderReviews();
+					});
+				}
+
+				if (loadMoreBtn) {
+					loadMoreBtn.addEventListener('click', function () {
+						state.visible += 18;
+						renderReviews();
+					});
+				}
+
+				renderReviews();
+
+				// 3. Animated count-up for "By the Numbers" when scrolled into view
+				var counters = document.querySelectorAll('[data-count]');
+				var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				function animateCounter(el) {
+					var target = parseInt(el.getAttribute('data-count'), 10);
+					var suffix = el.getAttribute('data-suffix') || '';
+					if (isNaN(target) || reducedMotion) return;
+					var dur = 1100;
+					var start = null;
+					function step(ts) {
+						if (!start) start = ts;
+						var p = Math.min(1, (ts - start) / dur);
+						var eased = 1 - Math.pow(1 - p, 3);
+						var val = Math.round(target * eased);
+						el.textContent = val.toLocaleString() + suffix;
+						if (p < 1) requestAnimationFrame(step);
+					}
+					requestAnimationFrame(step);
+				}
+				if ('IntersectionObserver' in window && counters.length) {
+					var statsObs = new IntersectionObserver(function (entries) {
+						entries.forEach(function (entry) {
+							if (entry.isIntersecting) {
+								animateCounter(entry.target);
+								statsObs.unobserve(entry.target);
+							}
+						});
+					}, { threshold: 0.4 });
+					counters.forEach(function (el) { statsObs.observe(el); });
+				}
+
+				// 3. Lightbox preview for storefront image & future gallery photos
+				var lb = document.getElementById('ma-lightbox');
+				var lbImg = document.getElementById('ma-lightbox-img');
+				var lbCap = document.getElementById('ma-lightbox-caption');
+				var lbClose = document.getElementById('ma-lightbox-close');
+				function closeLb() { if (lb) lb.classList.remove('open'); }
+				document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+					el.addEventListener('click', function () {
+						lbImg.src = el.getAttribute('data-lightbox');
+						lbImg.alt = el.getAttribute('alt') || '';
+						lbCap.textContent = el.getAttribute('data-caption') || '';
+						lb.classList.add('open');
+					});
+				});
+				if (lbClose) lbClose.addEventListener('click', closeLb);
+				if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+				document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+			})();
+		</script>
+
+		<script type="text/javascript" src="files/theme/plugins.js"></script>
+		<script type="text/javascript" src="files/theme/custom.js"></script>
+		<div id="customer-accounts-app"></div>
+		<script src="https://cdn2.editmysite.com/js/site/main-customer-accounts-site.js?buildTime=1234"></script>
+	</body>
+</html>
