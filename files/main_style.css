@@ -492,12 +492,16 @@ html[data-theme="dark"] .wsite-background-12 {
 html[data-theme="dark"] .wsite-background-13 {
 	background-color: #0f141b !important;
 }
+html[data-theme="dark"] body #wsite-content h2,
+html[data-theme="dark"] body #wsite-content h2 *,
+html[data-theme="dark"] body #wsite-content h3,
+html[data-theme="dark"] body #wsite-content h3 *,
+html[data-theme="dark"] body #wsite-content .wsite-content-title,
+html[data-theme="dark"] body #wsite-content .wsite-content-title *,
 html[data-theme="dark"] .main-wrap h2,
 html[data-theme="dark"] .main-wrap h2 *,
 html[data-theme="dark"] .main-wrap h3,
 html[data-theme="dark"] .main-wrap h3 *,
-html[data-theme="dark"] .main-wrap .wsite-content-title,
-html[data-theme="dark"] .main-wrap .wsite-content-title *,
 html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section h2,
 html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section h2 *,
 html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section font {
@@ -510,6 +514,12 @@ html[data-theme="dark"] body.wsite-page-index .wsite-header-section h2,
 html[data-theme="dark"] body.wsite-page-index .wsite-header-section h2 * {
 	color: #111827 !important;
 }
+html[data-theme="dark"] body #wsite-content div.paragraph,
+html[data-theme="dark"] body #wsite-content div.paragraph *,
+html[data-theme="dark"] body #wsite-content p,
+html[data-theme="dark"] body #wsite-content p *,
+html[data-theme="dark"] body #wsite-content li,
+html[data-theme="dark"] body #wsite-content li *,
 html[data-theme="dark"] .main-wrap .paragraph,
 html[data-theme="dark"] .main-wrap .paragraph *,
 html[data-theme="dark"] .main-wrap p,
@@ -520,6 +530,8 @@ html[data-theme="dark"] .wsite-form-label,
 html[data-theme="dark"] .wsite-form-sublabel {
 	color: #d6dee8 !important;
 }
+html[data-theme="dark"] body #wsite-content a:not(.wsite-button),
+html[data-theme="dark"] body #wsite-content a:not(.wsite-button) *,
 html[data-theme="dark"] .main-wrap a:not(.wsite-button),
 html[data-theme="dark"] .main-wrap a:not(.wsite-button) * {
 	color: #8fb8e6 !important;
