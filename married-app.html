@@ -900,6 +900,130 @@
 				color: var(--ma-muted);
 			}
 
+			/* Featured In / Press Marquee & Quote Grid */
+			.ma-press-marquee {
+				position: relative;
+				overflow: hidden;
+				margin: 0 0 42px;
+				padding: 16px 0;
+				-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+				mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+			}
+			.ma-press-track {
+				display: flex;
+				align-items: center;
+				gap: 18px;
+				width: max-content;
+				animation: ma-press-scroll 34s linear infinite;
+			}
+			.ma-press-marquee:hover .ma-press-track {
+				animation-play-state: paused;
+			}
+			@keyframes ma-press-scroll {
+				0% { transform: translateX(0); }
+				100% { transform: translateX(-50%); }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.ma-press-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+				.ma-press-track .ma-logo-dup { display: none; }
+			}
+			.ma-press-logo {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 54px;
+				padding: 0 22px;
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 12px;
+				box-shadow: 0 4px 14px rgba(24, 32, 44, 0.05);
+				color: var(--ma-ink);
+				text-decoration: none;
+				white-space: nowrap;
+				transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+			}
+			.ma-press-logo:hover {
+				transform: translateY(-2px);
+				border-color: var(--ma-slate);
+				box-shadow: 0 8px 22px rgba(24, 32, 44, 0.1);
+			}
+			.ma-logo-uva { font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: 0.14em; font-size: 16px; color: #c45a1a; }
+			.ma-logo-apppicker { font-family: "Inter", sans-serif; font-weight: 700; font-size: 15px; color: #c0392b; letter-spacing: -0.02em; }
+			.ma-logo-tulle { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 17px; color: #8c5a6c; }
+			.ma-logo-arena { font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 14px; text-transform: uppercase; color: #36574c; }
+			.ma-logo-modev { font-family: "Inter", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.03em; color: #2b4c6f; }
+			.ma-logo-di { font-family: "Inter", sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #1e242c; }
+			.ma-logo-beach { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 14.5px; color: #2e6b5e; }
+			.ma-logo-victoriana { font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: 0.09em; font-size: 14px; text-transform: uppercase; color: #544459; }
+			.ma-logo-rhapsody { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: 16px; color: #6e4f3a; }
+
+			.ma-press-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 20px;
+			}
+			.ma-press-card {
+				background: #ffffff;
+				border: 1px solid var(--ma-border);
+				border-radius: 16px;
+				padding: 22px 24px;
+				box-shadow: 0 6px 20px rgba(24, 32, 44, 0.05);
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 14px;
+				transition: transform 0.2s ease, box-shadow 0.2s ease;
+			}
+			.ma-press-card:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 14px 32px rgba(24, 32, 44, 0.09);
+			}
+			.ma-press-card-top {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 10px;
+			}
+			.ma-press-source {
+				font-family: "Inter", sans-serif;
+				font-size: 0.92rem;
+				font-weight: 700;
+				color: var(--ma-ink);
+			}
+			.ma-press-date {
+				font-size: 11.5px;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--ma-accent);
+				white-space: nowrap;
+			}
+			.ma-press-quote {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 0.98rem;
+				line-height: 1.62;
+				color: #2f3844;
+				margin: 0;
+			}
+			.ma-press-links {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 12px;
+				padding-top: 10px;
+				border-top: 1px solid rgba(30, 36, 44, 0.07);
+			}
+			.ma-press-link {
+				font-size: 12.5px;
+				font-weight: 600;
+				color: var(--ma-slate);
+				text-decoration: none;
+			}
+			.ma-press-link:hover {
+				color: var(--ma-slate-dark);
+				text-decoration: underline;
+			}
+
 			/* Browsable Review Explorer Controls */
 			.ma-review-controls {
 				background: #ffffff;
@@ -1157,6 +1281,7 @@
 					gap: 32px;
 				}
 				.ma-video-grid { grid-template-columns: 1fr; }
+				.ma-press-grid { grid-template-columns: repeat(2, 1fr); }
 				.ma-feature-grid { grid-template-columns: repeat(2, 1fr); }
 				.ma-polaroid-grid { grid-template-columns: repeat(2, 1fr); }
 				.ma-ratings-row { grid-template-columns: 1fr; }
@@ -1168,6 +1293,7 @@
 				.ma-hero { padding: 48px 0 56px; }
 				.ma-container { width: calc(100% - 28px); }
 				.ma-feature-grid,
+				.ma-press-grid,
 				.ma-polaroid-grid { grid-template-columns: 1fr; }
 				.ma-polaroid:nth-child(odd),
 				.ma-polaroid:nth-child(even) { transform: none; }
@@ -1747,11 +1873,170 @@
 					</div>
 				</section>
 
-				<!-- 8. REVIEWS (SCORECARDS + INTERACTIVE BROWSABLE ARCHIVE OF ALL 293 REVIEWS) -->
-				<section class="ma-section ma-section--alt" id="reviews">
+				<!-- 8. FEATURED IN / PRESS -->
+				<section class="ma-section ma-section--alt" id="press">
 					<div class="ma-container">
 						<div class="ma-section-head ma-section-head--center">
-							<div class="ma-eyebrow">08 · App Store &amp; Google Play Archive</div>
+							<div class="ma-eyebrow">08 · Press &amp; Spotlights</div>
+							<h2 class="ma-h2">Featured In</h2>
+							<p class="ma-lead">
+								Coverage, app reviews, startup pitch showcases, and wedding industry spotlights from 2012–2014.
+							</p>
+						</div>
+
+						<!-- Auto-scrolling logo carousel (pauses on hover) -->
+						<div class="ma-press-marquee" aria-label="Press and publications logo carousel">
+							<div class="ma-press-track">
+								<a class="ma-press-logo ma-logo-uva" href="https://uvamagazine.org/articles/apps_grab_bag" target="_blank" rel="noopener">VIRGINIA MAGAZINE</a>
+								<a class="ma-press-logo ma-logo-apppicker" href="personal/married-app/press/apppicker-review.pdf" target="_blank" rel="noopener">appPicker</a>
+								<a class="ma-press-logo ma-logo-tulle" href="personal/married-app/press/tulle-tales.pdf" target="_blank" rel="noopener">Tulle Tales</a>
+								<a class="ma-press-logo ma-logo-arena" href="personal/married-app/press/arena-top20.pdf" target="_blank" rel="noopener">Arena Event Hire</a>
+								<a class="ma-press-logo ma-logo-modev" href="personal/married-app/press/modev-spotlight.pdf" target="_blank" rel="noopener">modev</a>
+								<a class="ma-press-logo ma-logo-di" href="personal/married-app/press/distilled-intelligence.pdf" target="_blank" rel="noopener">Distilled Intelligence 2.0</a>
+								<a class="ma-press-logo ma-logo-beach" href="personal/married-app/press/beach-weddings-on-the-water.pdf" target="_blank" rel="noopener">Beach Weddings on the Water</a>
+								<a class="ma-press-logo ma-logo-victoriana" href="personal/married-app/press/victoriana-magazine.pdf" target="_blank" rel="noopener">Victoriana Magazine</a>
+								<a class="ma-press-logo ma-logo-rhapsody" href="personal/married-app/press/the-rhapsody.pdf" target="_blank" rel="noopener">The Rhapsody</a>
+								<!-- Duplicate track for seamless infinite loop -->
+								<a class="ma-press-logo ma-logo-uva ma-logo-dup" href="https://uvamagazine.org/articles/apps_grab_bag" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">VIRGINIA MAGAZINE</a>
+								<a class="ma-press-logo ma-logo-apppicker ma-logo-dup" href="personal/married-app/press/apppicker-review.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">appPicker</a>
+								<a class="ma-press-logo ma-logo-tulle ma-logo-dup" href="personal/married-app/press/tulle-tales.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Tulle Tales</a>
+								<a class="ma-press-logo ma-logo-arena ma-logo-dup" href="personal/married-app/press/arena-top20.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Arena Event Hire</a>
+								<a class="ma-press-logo ma-logo-modev ma-logo-dup" href="personal/married-app/press/modev-spotlight.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">modev</a>
+								<a class="ma-press-logo ma-logo-di ma-logo-dup" href="personal/married-app/press/distilled-intelligence.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Distilled Intelligence 2.0</a>
+								<a class="ma-press-logo ma-logo-beach ma-logo-dup" href="personal/married-app/press/beach-weddings-on-the-water.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Beach Weddings on the Water</a>
+								<a class="ma-press-logo ma-logo-victoriana ma-logo-dup" href="personal/married-app/press/victoriana-magazine.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Victoriana Magazine</a>
+								<a class="ma-press-logo ma-logo-rhapsody ma-logo-dup" href="personal/married-app/press/the-rhapsody.pdf" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">The Rhapsody</a>
+							</div>
+						</div>
+
+						<!-- Highlight quotes for all 9 sources -->
+						<div class="ma-press-grid">
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Virginia Magazine (UVA)</span>
+										<span class="ma-press-date">Feb 2013</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;Allows guests to get directions, request songs during the reception and even see all the pictures taken by others through the app and on a projector in real time.&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="https://uvamagazine.org/articles/apps_grab_bag" target="_blank" rel="noopener">Read Live Article &nearr;</a>
+									<a class="ma-press-link" href="personal/married-app/press/uva-magazine.pdf" target="_blank" rel="noopener">Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">appPicker</span>
+										<span class="ma-press-date">Jan 2014</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;The Married App for wedding guests is a huge winner in my eyes. I absolutely love the features and tools you can give your guests and it truly takes your wedding to the next level of fun.&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/apppicker-review.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Tulle Tales</span>
+										<span class="ma-press-date">Feb 2013</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;It keeps your guests entertained, and keeps you stress free by seamlessly integrating mobile technology into your wedding. Married App allows you to customize your wedding traditions in a new modern way.&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/tulle-tales.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Arena Event Hire · Top 20 Apps</span>
+										<span class="ma-press-date">May 2014</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;Download Married App for wedding guests to ensure your guests are complimenting your big day for years to come! We love this app for its built-in photo-booth and ability to share snaps through email, Facebook and Twitter!&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/arena-top20.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">MoDev / GoMoDev</span>
+										<span class="ma-press-date">Apr 2013</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;Developer Jared Alexander and his wife developed the app to allow wedding guests to have more interaction with the bridal couple before, during and after the big day.&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/modev-spotlight.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Distilled Intelligence 2.0</span>
+										<span class="ma-press-date">Oct 2012</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">Selected among the final 100 startups from around the globe to present at Washington, DC's flagship startup pitch competition, presented by Fortify.vc &amp; Microsoft.</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/distilled-intelligence.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Beach Weddings on the Water</span>
+										<span class="ma-press-date">Mar 2013</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;The Married App for your wedding is an all-in-one app for day-of information — a place for guests to upload and take photos, request a song, sign a guestbook, view wedding details, and many other options.&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/beach-weddings-on-the-water.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">Victoriana Magazine</span>
+										<span class="ma-press-date">2014</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">&ldquo;With free apps such as The Married App for wedding guests you can collect photos from all your friends and family and stream them live throughout your ceremony and reception!&rdquo;</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/victoriana-magazine.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+
+							<article class="ma-press-card">
+								<div>
+									<div class="ma-press-card-top">
+										<span class="ma-press-source">The Rhapsody Venue</span>
+										<span class="ma-press-date">2014</span>
+									</div>
+									<p class="ma-press-quote" style="margin-top: 12px;">Featured the &ldquo;Married Recommended Venue&rdquo; partner badge on their official wedding &amp; reception hall website alongside The Knot and WeddingChannel.com.</p>
+								</div>
+								<div class="ma-press-links">
+									<a class="ma-press-link" href="personal/married-app/press/the-rhapsody.pdf" target="_blank" rel="noopener">View Archived PDF &nearr;</a>
+								</div>
+							</article>
+						</div>
+					</div>
+				</section>
+
+				<!-- 9. REVIEWS (SCORECARDS + INTERACTIVE BROWSABLE ARCHIVE OF ALL 293 REVIEWS) -->
+				<section class="ma-section" id="reviews">
+					<div class="ma-container">
+						<div class="ma-section-head ma-section-head--center">
+							<div class="ma-eyebrow">09 · App Store &amp; Google Play Archive</div>
 							<h2 class="ma-h2">Browse All 293 Real Reviews</h2>
 							<p class="ma-lead">
 								Every archived review from the original Apple App Store and Google Play listings (2012–2014) — filter by platform, star rating, or search by keyword.
@@ -1826,11 +2111,11 @@
 					</div>
 				</section>
 
-				<!-- 9. BY THE NUMBERS -->
+				<!-- 10. BY THE NUMBERS -->
 				<section class="ma-section ma-section--dark" id="numbers">
 					<div class="ma-container">
 						<div class="ma-section-head ma-section-head--center">
-							<div class="ma-eyebrow">09 · By the Numbers</div>
+							<div class="ma-eyebrow">10 · By the Numbers</div>
 							<h2 class="ma-h2">From One Wedding to 100K+ Memories</h2>
 							<p class="ma-lead">
 								Real lifetime milestones from The Married App across iOS and Android (2012–2014).
