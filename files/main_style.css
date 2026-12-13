@@ -319,3 +319,46 @@ div.paragraph ul, div.paragraph ol { padding-left: 3em !important; margin: 5px 0
 div.paragraph li { padding-left: 5px !important; margin: 3px 0 0 !important; }
 div.paragraph ul, div.paragraph ul li { list-style: disc outside !important; }
 div.paragraph ol, div.paragraph ol li { list-style: decimal outside !important; }
+
+/* Always keep Passions submenu expanded in mobile hamburger menu + add Passion icons */
+.mobile-nav li .wsite-menu-wrap {
+	display: block !important;
+	max-height: none !important;
+	overflow: visible !important;
+	-webkit-transition: none !important;
+	transition: none !important;
+}
+.mobile-nav li.has-submenu > span.icon-caret {
+	display: none !important;
+}
+.mobile-nav li > a.wsite-menu-subitem {
+	color: rgba(255, 255, 255, 0.85) !important;
+	padding: 11px 16px !important;
+}
+a[href="basketball.html"] .wsite-menu-title,
+a[href="married-app.html"] .wsite-menu-title {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 9px;
+	vertical-align: middle;
+}
+a[href="basketball.html"] .wsite-menu-title::before,
+a[href="married-app.html"] .wsite-menu-title::before {
+	content: "";
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+}
+a[href="basketball.html"] .wsite-menu-title::before {
+	border-radius: 50%;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23f97316' stroke='%239a3412' stroke-width='1.5'/%3E%3Cpath d='M12 1v22M1 12h22M4.2 4.2c4.3 4.3 4.3 11.3 0 15.6M19.8 4.2c-4.3 4.3-4.3 11.3 0 15.6' fill='none' stroke='%23431407' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+a[href="married-app.html"] .wsite-menu-title::before {
+	border-radius: 4px;
+	background-image: url("../uploads/1-5-9-3-15933276-married_orig.png");
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
