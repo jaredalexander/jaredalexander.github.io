@@ -362,3 +362,183 @@ a[href="married-app.html"] .wsite-menu-title::before {
 	background-image: url("../uploads/1-5-9-3-15933276-married_orig.png");
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
+
+/* Subtle icon-only dark/light toggle in site header */
+.birdseye-header .container {
+	position: relative;
+}
+.site-theme-cell {
+	display: table-cell;
+	width: 44px;
+	vertical-align: middle;
+	text-align: right;
+}
+.site-theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #1e242c;
+	opacity: 0.72;
+	cursor: pointer;
+	vertical-align: middle;
+	transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+.site-theme-toggle:hover {
+	opacity: 1;
+	background: rgba(0, 0, 0, 0.06);
+	transform: scale(1.06);
+}
+.site-theme-toggle svg {
+	width: 17px;
+	height: 17px;
+	display: block;
+}
+.site-theme-toggle .site-icon-sun { display: none; }
+.site-theme-toggle .site-icon-moon { display: block; }
+html[data-theme="dark"] .site-theme-toggle {
+	color: #f1f5f9;
+}
+html[data-theme="dark"] .site-theme-toggle:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] .site-theme-toggle .site-icon-sun {
+	display: block;
+	color: #f6d591;
+}
+html[data-theme="dark"] .site-theme-toggle .site-icon-moon { display: none; }
+
+/* On overlay hero headers (Home page before scrolling), keep toggle crisp white */
+body.wsite-page-index:not(.affix) .birdseye-header .site-theme-toggle {
+	color: #ffffff;
+}
+body.wsite-page-index:not(.affix) .birdseye-header .site-theme-toggle:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+@media screen and (max-width: 992px) {
+	.site-theme-cell {
+		position: absolute;
+		right: 52px;
+		top: 50%;
+		width: auto;
+		display: block;
+		transform: translateY(-50%);
+		z-index: 10;
+	}
+}
+
+/* Site-wide Dark Mode (Home, Contact, Basketball, Married App) */
+html[data-theme="dark"] {
+	color-scheme: dark;
+}
+html[data-theme="dark"] body {
+	background: #0f141b !important;
+	color: #e2e8f0;
+}
+html[data-theme="dark"] body .birdseye-header,
+html[data-theme="dark"] body.affix .birdseye-header {
+	background: #121821 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] body.wsite-page-index:not(.affix) .birdseye-header {
+	background: rgba(15, 20, 27, 0.55) !important;
+	backdrop-filter: blur(8px);
+	border-bottom-color: transparent;
+}
+html[data-theme="dark"] body .birdseye-header .wsite-logo img {
+	filter: brightness(0) invert(1);
+}
+html[data-theme="dark"] body .birdseye-header .nav .wsite-menu-item,
+html[data-theme="dark"] body.affix .birdseye-header .nav .wsite-menu-item {
+	color: #f1f5f9 !important;
+}
+html[data-theme="dark"] body .birdseye-header .hamburger span,
+html[data-theme="dark"] body .birdseye-header .hamburger span:before,
+html[data-theme="dark"] body .birdseye-header .hamburger span:after {
+	background: #f1f5f9 !important;
+}
+html[data-theme="dark"] #wsite-menus .wsite-menu {
+	background: #18202c !important;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] #wsite-menus .wsite-menu li a {
+	background: #18202c !important;
+	color: #f1f5f9 !important;
+	border-color: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="dark"] #wsite-menus .wsite-menu li a:hover {
+	background: #232e3f !important;
+}
+
+/* Home & Contact Weebly sections in Dark Mode */
+html[data-theme="dark"] .main-wrap,
+html[data-theme="dark"] .wsite-section-bg-color,
+html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section {
+	background-color: #0f141b !important;
+	color: #e2e8f0;
+}
+html[data-theme="dark"] .wsite-background-11 {
+	background-color: #16202a !important;
+}
+html[data-theme="dark"] .wsite-background-12 {
+	background-color: #131a24 !important;
+}
+html[data-theme="dark"] .wsite-background-13 {
+	background-color: #0f141b !important;
+}
+html[data-theme="dark"] .main-wrap h2,
+html[data-theme="dark"] .main-wrap h2 font,
+html[data-theme="dark"] .wsite-content-title,
+html[data-theme="dark"] .wsite-content-title font,
+html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section h2,
+html[data-theme="dark"] .wsite-page-contact-me .wsite-header-section font {
+	color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .main-wrap .paragraph,
+html[data-theme="dark"] .main-wrap .paragraph font,
+html[data-theme="dark"] .main-wrap p,
+html[data-theme="dark"] .main-wrap li,
+html[data-theme="dark"] .wsite-form-label,
+html[data-theme="dark"] .wsite-form-sublabel {
+	color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .main-wrap a:not(.wsite-button) {
+	color: #8fb8e6;
+}
+html[data-theme="dark"] .main-wrap hr.styled-hr {
+	background-color: rgba(226, 232, 240, 0.16) !important;
+}
+html[data-theme="dark"] .wsite-form-input,
+html[data-theme="dark"] .wsite-form-input-container input,
+html[data-theme="dark"] .wsite-form-input-container textarea {
+	background: #18202c !important;
+	color: #f1f5f9 !important;
+	border-color: rgba(226, 232, 240, 0.2) !important;
+}
+html[data-theme="dark"] .wsite-button,
+html[data-theme="dark"] .wsite-button-normal {
+	background: #223042 !important;
+	border-color: rgba(226, 232, 240, 0.3) !important;
+	color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .wsite-button:hover,
+html[data-theme="dark"] .wsite-button-normal:hover {
+	background: #30445e !important;
+}
+html[data-theme="dark"] .wsite-button-inner {
+	color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .footer-wrap {
+	background: #0b0f15 !important;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	color: #94a3b8;
+}
+html[data-theme="dark"] .footer-wrap a {
+	color: #cbd5e1;
+}
