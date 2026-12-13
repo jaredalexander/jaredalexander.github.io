@@ -462,14 +462,37 @@
 				white-space: nowrap;
 			}
 
-			/* Video Demo */
-			.ma-video-shell {
-				max-width: 920px;
-				margin: 0 auto;
-				background: #121821;
-				padding: 14px;
+			/* Video Demo & Commercial */
+			.ma-video-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 28px;
+				align-items: start;
+			}
+			.ma-video-card {
+				background: var(--ma-surface);
+				border: 1px solid var(--ma-border);
 				border-radius: 20px;
-				box-shadow: 0 28px 64px rgba(16, 23, 32, 0.24);
+				padding: 20px;
+				box-shadow: var(--ma-shadow);
+			}
+			.ma-video-card-head {
+				margin-bottom: 14px;
+			}
+			.ma-video-card-head .ma-eyebrow {
+				margin-bottom: 6px;
+			}
+			.ma-video-card-head h3 {
+				font-family: "Playfair Display", Georgia, serif;
+				font-size: 1.25rem;
+				margin: 0;
+				color: var(--ma-ink);
+			}
+			.ma-video-shell {
+				background: #121821;
+				padding: 10px;
+				border-radius: 14px;
+				box-shadow: 0 18px 40px rgba(16, 23, 32, 0.2);
 			}
 			.ma-video-wrap {
 				position: relative;
@@ -1133,6 +1156,7 @@
 					grid-template-columns: 1fr;
 					gap: 32px;
 				}
+				.ma-video-grid { grid-template-columns: 1fr; }
 				.ma-feature-grid { grid-template-columns: repeat(2, 1fr); }
 				.ma-polaroid-grid { grid-template-columns: repeat(2, 1fr); }
 				.ma-ratings-row { grid-template-columns: 1fr; }
@@ -1255,9 +1279,19 @@
 							</div>
 							<div class="ma-timeline" aria-label="App history timeline">
 								<div class="ma-milestone">
-									<span class="ma-milestone-year">2007 – 2010</span>
-									<h3>The iPhone Spark &amp; Engagement</h3>
-									<p>Took Mobile Development at GW while getting my MS in CS, then got engaged to Rose and dreamed up an interactive app for our own wedding.</p>
+									<span class="ma-milestone-year">2007 – 2008</span>
+									<h3>iPhone &amp; App Store Launch</h3>
+									<p>The iPhone and App Store launched, and I immediately knew I wanted to be part of this new wave of mobile apps.</p>
+								</div>
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">2010</span>
+									<h3>Engaged to Rose</h3>
+									<p>Got engaged to Rose and started planning our wedding weekend.</p>
+								</div>
+								<div class="ma-milestone">
+									<span class="ma-milestone-year">2011</span>
+									<h3>The Idea &amp; Development Begins</h3>
+									<p>Dreamed up an interactive app for our wedding instead of a static website, teamed up with Rose (Tech + Product), and began coding nights and weekends toward our wedding day.</p>
 								</div>
 								<div class="ma-milestone">
 									<span class="ma-milestone-year">April 30, 2012</span>
@@ -1504,26 +1538,52 @@
 					</div>
 				</section>
 
-				<!-- 4. VIDEO DEMO -->
+				<!-- 4. VIDEO DEMO & COMMERCIAL -->
 				<section class="ma-section ma-section--alt" id="demo">
 					<div class="ma-container">
 						<div class="ma-section-head ma-section-head--center">
 							<div class="ma-eyebrow">04 · In Action</div>
-							<h2 class="ma-h2">Watch the App Demo</h2>
+							<h2 class="ma-h2">App Walkthrough &amp; Commercial</h2>
 							<p class="ma-lead">
-								A walkthrough of The Married App experience.
+								A walkthrough of The Married App experience, plus the commercial we produced to introduce it to couples.
 							</p>
 						</div>
 
-						<div class="ma-video-shell">
-							<div class="ma-video-wrap">
-								<iframe
-									src="https://www.youtube.com/embed/FYIyavk-oAI"
-									title="The Married App Video Demo"
-									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-									referrerpolicy="strict-origin-when-cross-origin"
-									allowfullscreen
-								></iframe>
+						<div class="ma-video-grid">
+							<div class="ma-video-card">
+								<div class="ma-video-card-head">
+									<div class="ma-eyebrow">App Walkthrough</div>
+									<h3>Inside The Married App</h3>
+								</div>
+								<div class="ma-video-shell">
+									<div class="ma-video-wrap">
+										<iframe
+											src="https://www.youtube.com/embed/iD35FSg58_s"
+											title="The Married App Walkthrough"
+											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+											referrerpolicy="strict-origin-when-cross-origin"
+											allowfullscreen
+										></iframe>
+									</div>
+								</div>
+							</div>
+
+							<div class="ma-video-card">
+								<div class="ma-video-card-head">
+									<div class="ma-eyebrow">Commercial</div>
+									<h3>The Married App Commercial</h3>
+								</div>
+								<div class="ma-video-shell">
+									<div class="ma-video-wrap">
+										<iframe
+											src="https://www.youtube.com/embed/FYIyavk-oAI"
+											title="The Married App Commercial"
+											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+											referrerpolicy="strict-origin-when-cross-origin"
+											allowfullscreen
+										></iframe>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
