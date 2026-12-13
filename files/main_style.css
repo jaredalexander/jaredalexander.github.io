@@ -525,16 +525,30 @@ html[data-theme="dark"] .main-wrap a:not(.wsite-button) * {
 	color: #8fb8e6 !important;
 }
 
-/* Rounded corners on Home page images & galleries */
+/* Rounded corners on Home page images, app galleries, and photo slideshows */
 body.wsite-page-index .main-wrap .wsite-image img {
-	border-radius: 14px;
+	border-radius: 14px !important;
 }
 body.wsite-page-index .main-wrap .galleryImageHolder {
-	border-radius: 14px;
-	overflow: hidden;
+	border-radius: 14px !important;
+	overflow: hidden !important;
+	-webkit-mask-image: -webkit-radial-gradient(white, black);
 }
-body.wsite-page-index .main-wrap .galleryInnerImageHolder img {
-	border-radius: 14px;
+body.wsite-page-index .main-wrap .galleryInnerImageHolder,
+body.wsite-page-index .main-wrap .galleryInnerImageHolder img,
+body.wsite-page-index .main-wrap .galleryImage {
+	border-radius: 14px !important;
+}
+body.wsite-page-index .main-wrap .wslide-content,
+body.wsite-page-index .main-wrap .wslide-slide-inner2,
+body.wsite-page-index .main-wrap .wslide-slide-inner2 img {
+	border-radius: 14px !important;
+	overflow: hidden !important;
+}
+body.wsite-page-index .main-wrap .wslide-thumbnail-inner,
+body.wsite-page-index .main-wrap .wslide-thumbnail-inner img {
+	border-radius: 8px !important;
+	overflow: hidden !important;
 }
 html[data-theme="dark"] .main-wrap hr.styled-hr {
 	background-color: rgba(226, 232, 240, 0.16) !important;
