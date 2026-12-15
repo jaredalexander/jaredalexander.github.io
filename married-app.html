@@ -2581,7 +2581,7 @@
 				var platformBtns = document.querySelectorAll('[data-platform]');
 				var ratingBtns = document.querySelectorAll('[data-rating]');
 
-				var state = { platform: 'all', rating: 'all', query: '', visible: 12 };
+				var state = { platform: 'all', rating: 'all', query: '', visible: 5 };
 
 				function escapeHtml(str) {
 					return String(str || '')
@@ -2658,7 +2658,7 @@
 				platformBtns.forEach(function (btn) {
 					btn.addEventListener('click', function () {
 						state.platform = btn.getAttribute('data-platform');
-						state.visible = 12;
+						state.visible = 5;
 						platformBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
 						renderReviews();
 					});
@@ -2667,7 +2667,7 @@
 				ratingBtns.forEach(function (btn) {
 					btn.addEventListener('click', function () {
 						state.rating = btn.getAttribute('data-rating');
-						state.visible = 12;
+						state.visible = 5;
 						ratingBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
 						renderReviews();
 					});
@@ -2676,7 +2676,7 @@
 				if (searchInput) {
 					searchInput.addEventListener('input', function () {
 						state.query = searchInput.value;
-						state.visible = 12;
+						state.visible = 5;
 						renderReviews();
 					});
 				}
